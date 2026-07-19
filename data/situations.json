@@ -1,0 +1,74 @@
+[
+  {
+    "id": "chci-zacit-vcelarit",
+    "title": "Chci začít včelařit",
+    "summary": "Nejdřív zjistit místní podmínky, najít mentora, vybrat úlový systém a pochopit povinnosti.",
+    "steps": ["najít místního včelaře nebo kurz", "ověřit vhodné stanoviště", "vybrat úlový systém podle místní praxe", "zjistit evidenční a veterinární povinnosti"],
+    "ask": ["Kdo mi v okolí může ukázat běžnou práci?", "Kam včely umístím a komu mohou vadit?", "Unesu a zvládnu zvolený systém?"],
+    "warning": "Nekupovat první včely dřív, než víte, kam je dáte a kdo vám pomůže s první sezónou.",
+    "topics": ["volba-ulu", "evidence-stanoviste", "bezpecna-prohlidka"]
+  },
+  {
+    "id": "koupil-jsem-oddelek",
+    "title": "Koupil jsem oddělek",
+    "summary": "Oddělek potřebuje klid, zásoby, prostor a kontrolu matky bez zbytečného rozebírání.",
+    "steps": ["připravit úl a stanoviště předem", "zkontrolovat zásoby a plod podle dohody s dodavatelem", "nerušit oddělek každý den", "vést záznam o rozvoji"],
+    "ask": ["Je matka kladoucí?", "Má oddělek zásoby?", "Má prostor, ale není v příliš velkém prázdném úlu?"],
+    "warning": "Slabý oddělek se dá snadno přechladit, vyhladovět nebo vystavit loupeži.",
+    "topics": ["oddelek", "cteni-plastu", "jarni-rozvoj"]
+  },
+  {
+    "id": "vcely-se-roji",
+    "title": "Včely se rojí",
+    "summary": "Rojení je přirozené, ale potřebuje rychlé rozhodnutí podle stavu včelstva a matečníků.",
+    "steps": ["zjistit, zda jde o rojovou náladu nebo nouzový stav", "zkontrolovat prostor", "připravit oddělek nebo jiný plán", "nevyřezávat matečníky bez pochopení příčiny"],
+    "ask": ["Mají včely dost prostoru?", "Jsou matečníky rojové nebo nouzové?", "Mám připravený náhradní úl?"],
+    "warning": "Pouhé trhání matečníků často problém neřeší a může včelstvo poškodit.",
+    "topics": ["rojova-nalada", "oddelek", "role-ve-vcelstvu"]
+  },
+  {
+    "id": "v-ulu-neni-matka",
+    "title": "V úlu není matka",
+    "summary": "Důležitější než vidět matku je poznat, jestli včelstvo má vajíčka, mladý plod a klidné chování.",
+    "steps": ["hledat vajíčka a mladý plod", "sledovat chování včel", "ověřit matečníky", "poradit se před spojením nebo přidáním matky"],
+    "ask": ["Jsou v úlu vajíčka?", "Je plod souvislý?", "Jsou přítomné matečníky?"],
+    "warning": "Ne každé nenalezení matky znamená osiřelé včelstvo.",
+    "topics": ["cteni-plastu", "role-ve-vcelstvu", "oddelek"]
+  },
+  {
+    "id": "vysoky-spad-varroazy",
+    "title": "Spad varroázy je vysoký",
+    "summary": "Vysoký spad je signál k rychlému ověření stavu a postupu podle aktuálních pravidel a metodiky.",
+    "steps": ["zapsat hodnoty a období měření", "ověřit metodiku měření", "porovnat s okolní situací", "řešit postup se zkušeným včelařem nebo veterinárními pravidly"],
+    "ask": ["Jak dlouho jsem měřil?", "Je spad přirozený nebo po zásahu?", "Jak jsou na tom okolní včelstva?"],
+    "warning": "Varroáza se nesmí řešit podle dojmu. Pozdní zásah může stát zimní generaci.",
+    "topics": ["varroaza-monitoring", "podleti-zakrmovani", "podezreni-na-nemoc"]
+  },
+  {
+    "id": "vcely-nemaji-zasoby",
+    "title": "Včely nemají zásoby",
+    "summary": "Nedostatek zásob je akutní riziko, ale krmení musí odpovídat období, síle včelstva a riziku loupeže.",
+    "steps": ["ověřit skutečné množství zásob", "zvážit počasí a sílu včelstva", "krmit tak, aby se nespustila loupež", "zapsat dávky a reakci včelstva"],
+    "ask": ["Jde o hlad, nebo jen špatný odhad?", "Je vhodné počasí?", "Nehrozí loupež?"],
+    "warning": "Otevřené nebo nepromyšlené krmení může přivolat loupež.",
+    "topics": ["podleti-zakrmovani", "jarni-rozvoj", "bezpecna-prohlidka"]
+  },
+  {
+    "id": "po-medobrani",
+    "title": "Co dělat po medobraní",
+    "summary": "Po medobraní začíná práce na další sezóně: zásoby, zdraví, prostor a zimní generace.",
+    "steps": ["zkontrolovat zásoby po odebrání medu", "zahájit plán podletí", "sledovat varroázu", "zajistit klid a prevenci loupeže"],
+    "ask": ["Kolik zásob zůstalo?", "Kdy a jak budu krmit?", "Jak budu měřit zdravotní tlak?"],
+    "warning": "Po medobraní se často rozhoduje o tom, jestli včelstvo dobře přezimuje.",
+    "topics": ["medobrani-hygiena", "podleti-zakrmovani", "varroaza-monitoring"]
+  },
+  {
+    "id": "podezreni-na-nemoc",
+    "title": "Podezření na nemoc",
+    "summary": "Podezřelé příznaky je potřeba dokumentovat, nešířit materiál a včas se poradit.",
+    "steps": ["nepřevážet rámky ani vybavení", "pořídit fotografie a zápis", "kontaktovat zkušeného včelaře nebo příslušné autority", "řídit se oficiálním postupem"],
+    "ask": ["Co přesně vidím na plodu?", "Je zápach nebo hromadný úhyn?", "Přesouval jsem rámky mezi úly?"],
+    "warning": "U podezření na závažnou nemoc je nejhorší tiché přesouvání materiálu mezi včelstvy.",
+    "topics": ["podezreni-na-nemoc", "varroaza-monitoring", "evidence-stanoviste"]
+  }
+]

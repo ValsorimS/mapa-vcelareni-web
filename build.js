@@ -1,0 +1,530 @@
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = __dirname;
+const OUT_DIRS = ["oblasti", "tema", "sezony", "situace", "zdroje", "hledat", "audit", "o-mape", "assets", "docs"];
+const SITE = {
+  title: "Mapa včelaření",
+  description: "Praktická mapa včelaření: co se naučit, co dělat v sezoně a jak řešit běžné situace v úlu.",
+  baseUrl: "https://valsorims.github.io/mapa-vcelareni-web"
+};
+
+const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8"));
+const areas = readJson("areas.json");
+const seasons = readJson("seasons.json");
+const situations = readJson("situations.json");
+const sources = readJson("sources.json");
+
+const topics = areas.flatMap((area) => area.topics.map((topic) => ({ ...topic, areaId: area.id, areaTitle: area.title })));
+const topicById = new Map(topics.map((topic) => [topic.id, topic]));
+
+function ensureDir(dir) {
+  fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
+}
+
+function write(file, content) {
+  const target = path.join(ROOT, file);
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.writeFileSync(target, content);
+}
+
+function rmGenerated() {
+  for (const dir of OUT_DIRS) {
+    fs.rmSync(path.join(ROOT, dir), { recursive: true, force: true });
+  }
+  for (const file of ["index.html", "404.html", "sitemap.xml", "robots.txt", "manifest.webmanifest", "sw.js", "llms.txt", ".nojekyll"]) {
+    fs.rmSync(path.join(ROOT, file), { force: true });
+  }
+}
+
+function esc(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+function slugLink(pathname) {
+  return `/${pathname.replace(/^\/+/, "")}`;
+}
+
+function page({ title, description = SITE.description, url = "/", nav = "", content, extraHead = "" }) {
+  const fullTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
+  const canonical = `${SITE.baseUrl}${url === "/" ? "/" : url}`;
+  return `<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(fullTitle)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="${esc(canonical)}">
+  <meta property="og:title" content="${esc(fullTitle)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="${esc(canonical)}">
+  <meta name="theme-color" content="#f2b705">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">${JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: fullTitle,
+    description,
+    url: canonical
+  })}</script>
+  ${extraHead}
+</head>
+<body>
+  <a class="skip" href="#main">Přeskočit na obsah</a>
+  <header class="site-header">
+    <nav class="nav" aria-label="Hlavní navigace">
+      <a class="brand" href="/">Mapa včelaření</a>
+      <div class="nav-links">
+        <a href="/oblasti/">Oblasti</a>
+        <a href="/sezony/">Sezóny</a>
+        <a href="/situace/">Situace</a>
+        <a href="/hledat/">Hledat</a>
+        <a href="/audit/">Audit</a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    ${nav}
+    ${content}
+  </main>
+  <footer class="footer">
+    <p>Praktická mapa pro včelaře. Nenahrazuje kurz, mentora ani aktuální veterinární pravidla.</p>
+    <p><a href="/o-mape/">O mapě</a> · <a href="/zdroje/">Zdroje</a></p>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>`;
+}
+
+function hero(title, text, actions = []) {
+  return `<section class="hero">
+    <div>
+      <p class="eyebrow">praktická učební mapa</p>
+      <h1>${esc(title)}</h1>
+      <p>${esc(text)}</p>
+      <div class="actions">${actions.map((action) => `<a class="button" href="${esc(action.href)}">${esc(action.label)}</a>`).join("")}</div>
+    </div>
+  </section>`;
+}
+
+function cardGrid(items) {
+  return `<div class="grid">${items.join("")}</div>`;
+}
+
+function topicCard(topic) {
+  return `<article class="card">
+    <p class="meta">${esc(topic.areaTitle)}</p>
+    <h3><a href="/tema/${topic.id}/">${esc(topic.title)}</a></h3>
+    <p>${esc(topic.summary)}</p>
+    <p class="small"><strong>Častá chyba:</strong> ${esc(topic.mistake)}</p>
+  </article>`;
+}
+
+function list(items) {
+  return `<ul>${items.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`;
+}
+
+function linkedTopics(ids) {
+  return ids
+    .map((id) => topicById.get(id))
+    .filter(Boolean)
+    .map((topic) => `<a class="pill" href="/tema/${topic.id}/">${esc(topic.title)}</a>`)
+    .join("");
+}
+
+function renderHome() {
+  write("index.html", page({
+    title: SITE.title,
+    url: "/",
+    content: `${hero("Mapa včelaření", "Co se naučit, co udělat v sezoně a jak se rozhodnout, když v úlu něco nesedí.", [
+      { href: "/sezony/", label: "Co řešit teď" },
+      { href: "/situace/", label: "Mám problém v úlu" },
+      { href: "/oblasti/", label: "Učit se podle osnovy" }
+    ])}
+    <section class="section">
+      <h2>Začněte podle potřeby</h2>
+      ${cardGrid([
+        `<article class="card"><h3><a href="/situace/chci-zacit-vcelarit/">Chci začít včelařit</a></h3><p>Stanoviště, mentor, úl, první povinnosti.</p></article>`,
+        `<article class="card"><h3><a href="/sezony/">Práce podle sezóny</a></h3><p>Jaro, snůška, rojení, medobraní, podletí a zima.</p></article>`,
+        `<article class="card"><h3><a href="/situace/vysoky-spad-varroazy/">Vysoký spad varroázy</a></h3><p>Jak postupovat, co si zapsat a kdy hledat pomoc.</p></article>`,
+        `<article class="card"><h3><a href="/hledat/">Vyhledat téma</a></h3><p>Rychle najděte zásoby, oddělek, rojení nebo evidenci.</p></article>`
+      ])}
+    </section>
+    <section class="section muted">
+      <h2>Jak je mapa postavená</h2>
+      <p>Učebnice a kurzy PSNV bereme jako odbornou inspiraci pro osnovu. Web ale přidává sezónní a situační vrstvu, protože včelař potřebuje vedle znalostí hlavně správné načasování a rozhodnutí.</p>
+    </section>`
+  }));
+}
+
+function renderAreas() {
+  write("oblasti/index.html", page({
+    title: "Oblasti včelaření",
+    url: "/oblasti/",
+    description: "Tematické oblasti včelaření podle učební osnovy a praktické návaznosti.",
+    content: `${hero("Oblasti včelaření", "Učební osa od biologie včelstva přes vybavení a sezónu až po zdraví, produkty a povinnosti.", [
+      { href: "/sezony/", label: "Zobrazit sezóny" },
+      { href: "/situace/", label: "Řešit situaci" }
+    ])}
+    <section class="section">
+      ${cardGrid(areas.map((area) => `<article class="card">
+        <p class="meta">${esc(area.level)}</p>
+        <h2><a href="/oblasti/${area.id}/">${esc(area.title)}</a></h2>
+        <p>${esc(area.summary)}</p>
+        <p class="small">${esc(area.why)}</p>
+      </article>`))}
+    </section>`
+  }));
+
+  for (const area of areas) {
+    write(`oblasti/${area.id}/index.html`, page({
+      title: area.title,
+      url: `/oblasti/${area.id}/`,
+      description: area.summary,
+      content: `${hero(area.title, area.summary, [{ href: "/oblasti/", label: "Všechny oblasti" }])}
+      <section class="section narrow">
+        <h2>Proč na tom záleží</h2>
+        <p>${esc(area.why)}</p>
+      </section>
+      <section class="section">
+        <h2>Témata</h2>
+        ${cardGrid(area.topics.map((topic) => topicCard({ ...topic, areaTitle: area.title })))}
+      </section>`
+    }));
+  }
+}
+
+function renderTopics() {
+  for (const topic of topics) {
+    write(`tema/${topic.id}/index.html`, page({
+      title: topic.title,
+      url: `/tema/${topic.id}/`,
+      description: topic.summary,
+      content: `${hero(topic.title, topic.summary, [{ href: `/oblasti/${topic.areaId}/`, label: topic.areaTitle }])}
+      <section class="section split">
+        <article>
+          <h2>Co má včelař poznat</h2>
+          ${list(topic.know)}
+        </article>
+        <article>
+          <h2>Praktický krok</h2>
+          <p>${esc(topic.practice)}</p>
+          <label class="check"><input type="checkbox" data-topic-check="${esc(topic.id)}"> Mám vyzkoušeno nebo promyšleno</label>
+        </article>
+      </section>
+      <section class="section cards-2">
+        <article class="card"><h2>Častá chyba</h2><p>${esc(topic.mistake)}</p></article>
+        <article class="card"><h2>Co přijde dál</h2><p>${esc(topic.next)}</p></article>
+      </section>`
+    }));
+  }
+}
+
+function renderSeasons() {
+  write("sezony/index.html", page({
+    title: "Sezóny",
+    url: "/sezony/",
+    description: "Praktický včelařský rok: co sledovat na jaře, ve snůšce, při rojení, po medobraní, v podletí a v zimě.",
+    content: `${hero("Včelařský rok", "Sezónní vrstva pomáhá rozhodnout, co má smysl dělat právě teď.", [
+      { href: "/situace/", label: "Řešit situaci" },
+      { href: "/audit/", label: "Stav mapy" }
+    ])}
+    <section class="section">
+      ${cardGrid(seasons.map((season) => `<article class="card">
+        <p class="meta">${esc(season.months)}</p>
+        <h2><a href="/sezony/${season.id}/">${esc(season.title)}</a></h2>
+        <p>${esc(season.summary)}</p>
+      </article>`))}
+    </section>`
+  }));
+
+  for (const season of seasons) {
+    write(`sezony/${season.id}/index.html`, page({
+      title: season.title,
+      url: `/sezony/${season.id}/`,
+      description: season.summary,
+      content: `${hero(season.title, `${season.months}: ${season.summary}`, [{ href: "/sezony/", label: "Celý rok" }])}
+      <section class="section split">
+        <article>
+          <h2>Checklist</h2>
+          ${list(season.checklist)}
+        </article>
+        <article>
+          <h2>Rizika</h2>
+          ${list(season.risks)}
+        </article>
+      </section>
+      <section class="section">
+        <h2>Navázaná témata</h2>
+        <div class="pill-list">${linkedTopics(season.topics)}</div>
+      </section>`
+    }));
+  }
+}
+
+function renderSituations() {
+  write("situace/index.html", page({
+    title: "Situace v úlu",
+    url: "/situace/",
+    description: "Praktické situace pro začínající včelaře: oddělek, rojení, matka, zásoby, varroáza a podezření na nemoc.",
+    content: `${hero("Situace v úlu", "Když potřebujete rozhodnout, co udělat teď a co raději ověřit s mentorem nebo veterinárními pravidly.", [
+      { href: "/hledat/", label: "Hledat v mapě" },
+      { href: "/zdroje/", label: "Zdroje" }
+    ])}
+    <section class="section">
+      ${cardGrid(situations.map((situation) => `<article class="card">
+        <h2><a href="/situace/${situation.id}/">${esc(situation.title)}</a></h2>
+        <p>${esc(situation.summary)}</p>
+        <p class="small"><strong>Pozor:</strong> ${esc(situation.warning)}</p>
+      </article>`))}
+    </section>`
+  }));
+
+  for (const situation of situations) {
+    write(`situace/${situation.id}/index.html`, page({
+      title: situation.title,
+      url: `/situace/${situation.id}/`,
+      description: situation.summary,
+      content: `${hero(situation.title, situation.summary, [{ href: "/situace/", label: "Všechny situace" }])}
+      <section class="section split">
+        <article>
+          <h2>Co udělat</h2>
+          ${list(situation.steps)}
+        </article>
+        <article>
+          <h2>Na co se zeptat</h2>
+          ${list(situation.ask)}
+        </article>
+      </section>
+      <section class="section muted narrow">
+        <h2>Kdy zbystřit</h2>
+        <p>${esc(situation.warning)}</p>
+      </section>
+      <section class="section">
+        <h2>Navázaná témata</h2>
+        <div class="pill-list">${linkedTopics(situation.topics)}</div>
+      </section>`
+    }));
+  }
+}
+
+function renderSources() {
+  write("zdroje/index.html", page({
+    title: "Zdroje",
+    url: "/zdroje/",
+    description: "Odborné a oficiální zdroje pro Mapu včelaření.",
+    content: `${hero("Zdroje", "Mapa má být praktická, ale u zdraví včel a povinností musí stát na ověřitelných zdrojích.", [
+      { href: "/o-mape/", label: "O mapě" }
+    ])}
+    <section class="section">
+      ${cardGrid(sources.map((source) => `<article class="card">
+        <h2><a href="${esc(source.url)}">${esc(source.title)}</a></h2>
+        <p>${esc(source.note)}</p>
+      </article>`))}
+    </section>`
+  }));
+}
+
+function renderSearch() {
+  write("hledat/index.html", page({
+    title: "Hledat",
+    url: "/hledat/",
+    description: "Vyhledávání ve včelařských tématech, sezónách a situacích.",
+    content: `${hero("Hledat v mapě", "Zadejte rojení, oddělek, zásoby, varroáza, medobraní nebo evidenci.", [])}
+    <section class="section narrow">
+      <label class="search-label" for="search-input">Hledaný výraz</label>
+      <input class="search-input" id="search-input" type="search" placeholder="např. varroáza, oddělek, zásoby">
+      <div class="filters" aria-label="Filtry výsledků">
+        <button data-filter="all" class="active">Vše</button>
+        <button data-filter="topic">Témata</button>
+        <button data-filter="season">Sezóny</button>
+        <button data-filter="situation">Situace</button>
+      </div>
+      <div id="search-results" class="results" aria-live="polite"></div>
+    </section>`
+  }));
+}
+
+function renderAudit() {
+  const linkedTopicIds = new Set([
+    ...seasons.flatMap((season) => season.topics),
+    ...situations.flatMap((situation) => situation.topics)
+  ]);
+  const missingLinks = [...linkedTopicIds].filter((id) => !topicById.has(id));
+  const topicCoverage = topics.filter((topic) => topic.know?.length >= 3 && topic.practice && topic.mistake && topic.next).length;
+
+  write("audit/index.html", page({
+    title: "Audit mapy",
+    url: "/audit/",
+    description: "Stav pokrytí první verze Mapy včelaření.",
+    content: `${hero("Audit mapy", "První kontrola, jestli má mapa osnovu, sezóny, situace a navázaná témata.", [
+      { href: "/zdroje/", label: "Zdroje" }
+    ])}
+    <section class="section cards-2">
+      <article class="metric"><strong>${areas.length}</strong><span>oblastí</span></article>
+      <article class="metric"><strong>${topics.length}</strong><span>témat</span></article>
+      <article class="metric"><strong>${seasons.length}</strong><span>sezón</span></article>
+      <article class="metric"><strong>${situations.length}</strong><span>situací</span></article>
+    </section>
+    <section class="section">
+      <h2>Pokrytí témat</h2>
+      <p>${topicCoverage}/${topics.length} témat má znalostní body, praktický krok, častou chybu a návaznost.</p>
+      <p>${missingLinks.length === 0 ? "Všechny odkazy ze sezón a situací míří na existující témata." : `Chybějící odkazy: ${esc(missingLinks.join(", "))}`}</p>
+    </section>
+    <section class="section">
+      <h2>Další obsahový krok</h2>
+      <p>Doplnit přesnější osnovu podle PSNV I-IV, ale vlastními slovy a s citací zdrojů. Potom přidat měsíční kalendář a zdravotní/revizní checklisty.</p>
+    </section>`
+  }));
+}
+
+function renderAbout() {
+  write("o-mape/index.html", page({
+    title: "O mapě",
+    url: "/o-mape/",
+    description: "Jak je Mapa včelaření postavená a co nenahrazuje.",
+    content: `${hero("O mapě", "Mapa včelaření má pomoci s orientací. Nenahrazuje kurz, mentora ani aktuální veterinární pravidla.", [
+      { href: "/zdroje/", label: "Zdroje" },
+      { href: "/audit/", label: "Audit" }
+    ])}
+    <section class="section narrow">
+      <h2>Princip</h2>
+      <p>Osnova vychází z běžné logiky včelařského vzdělávání: biologie, vybavení, sezóna, rojení, zdraví, produkty a povinnosti. Nad tím je praktická vrstva podle sezóny a situací v úlu.</p>
+      <h2>Co mapa není</h2>
+      <p>Není to opis učebnic, veterinární metodika ani náhrada zkušeného mentora. U zdravotních podezření a povinností vždy ověřujte aktuální oficiální pravidla.</p>
+    </section>`
+  }));
+}
+
+function renderStaticAssets() {
+  const searchItems = [
+    ...topics.map((topic) => ({ type: "topic", title: topic.title, text: `${topic.summary} ${topic.mistake} ${topic.areaTitle}`, url: `/tema/${topic.id}/` })),
+    ...seasons.map((season) => ({ type: "season", title: season.title, text: `${season.months} ${season.summary} ${season.risks.join(" ")}`, url: `/sezony/${season.id}/` })),
+    ...situations.map((situation) => ({ type: "situation", title: situation.title, text: `${situation.summary} ${situation.warning} ${situation.steps.join(" ")}`, url: `/situace/${situation.id}/` })),
+    ...areas.map((area) => ({ type: "area", title: area.title, text: `${area.summary} ${area.why}`, url: `/oblasti/${area.id}/` }))
+  ];
+
+  write("assets/search-data.js", `window.SEARCH_DATA = ${JSON.stringify(searchItems, null, 2)};\n`);
+  write("assets/app.js", `(() => {
+  const checked = JSON.parse(localStorage.getItem("mapaVcelareniChecked") || "{}");
+  document.querySelectorAll("[data-topic-check]").forEach((input) => {
+    const id = input.getAttribute("data-topic-check");
+    input.checked = Boolean(checked[id]);
+    input.addEventListener("change", () => {
+      checked[id] = input.checked;
+      localStorage.setItem("mapaVcelareniChecked", JSON.stringify(checked));
+    });
+  });
+
+  const searchInput = document.querySelector("#search-input");
+  const results = document.querySelector("#search-results");
+  let filter = "all";
+  const labels = { topic: "Téma", season: "Sezóna", situation: "Situace", area: "Oblast" };
+  function renderSearch() {
+    if (!searchInput || !results || !window.SEARCH_DATA) return;
+    const q = searchInput.value.trim().toLowerCase();
+    const items = window.SEARCH_DATA
+      .filter((item) => filter === "all" || item.type === filter)
+      .filter((item) => !q || \`\${item.title} \${item.text}\`.toLowerCase().includes(q))
+      .slice(0, 24);
+    results.innerHTML = items.map((item) => \`<a class="result" href="\${item.url}"><span>\${labels[item.type] || item.type}</span><strong>\${item.title}</strong><small>\${item.text.slice(0, 140)}</small></a>\`).join("") || "<p>Nic jsem nenašla. Zkuste obecnější výraz.</p>";
+  }
+  document.querySelectorAll("[data-filter]").forEach((button) => {
+    button.addEventListener("click", () => {
+      filter = button.getAttribute("data-filter");
+      document.querySelectorAll("[data-filter]").forEach((b) => b.classList.toggle("active", b === button));
+      renderSearch();
+    });
+  });
+  searchInput?.addEventListener("input", renderSearch);
+  renderSearch();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
+})();\n`);
+  write("assets/style.css", fs.readFileSync(path.join(ROOT, "assets-template.css"), "utf8"));
+  write("assets/favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#f2b705"/><path d="M17 32h30M22 22h20M22 42h20" stroke="#1f2933" stroke-width="5" stroke-linecap="round"/><circle cx="32" cy="32" r="9" fill="none" stroke="#1f2933" stroke-width="4"/></svg>`);
+  write("manifest.webmanifest", JSON.stringify({
+    name: SITE.title,
+    short_name: "Včelaření",
+    start_url: "/",
+    scope: "/",
+    display: "standalone",
+    background_color: "#fffaf0",
+    theme_color: "#f2b705",
+    icons: [{ src: "/assets/favicon.svg", sizes: "64x64", type: "image/svg+xml" }]
+  }, null, 2));
+  write("sw.js", `const CACHE = "mapa-vcelareni-v1";
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["/", "/oblasti/", "/sezony/", "/situace/", "/hledat/", "/assets/style.css", "/assets/app.js", "/assets/search-data.js"])));
+});
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
+});\n`);
+  write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${SITE.baseUrl}/sitemap.xml\n`);
+  write("llms.txt", `# ${SITE.title}\n\nPrakticka mapa vcelareni: oblasti, sezony, situace, temata a zdroje.\n`);
+  write(".nojekyll", "");
+}
+
+function renderSitemap() {
+  const urls = [
+    "/",
+    "/oblasti/",
+    ...areas.map((area) => `/oblasti/${area.id}/`),
+    ...topics.map((topic) => `/tema/${topic.id}/`),
+    "/sezony/",
+    ...seasons.map((season) => `/sezony/${season.id}/`),
+    "/situace/",
+    ...situations.map((situation) => `/situace/${situation.id}/`),
+    "/hledat/",
+    "/audit/",
+    "/zdroje/",
+    "/o-mape/"
+  ];
+  write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((url) => `  <url><loc>${SITE.baseUrl}${url}</loc></url>`).join("\n")}\n</urlset>\n`);
+  write("404.html", page({ title: "Stránka nenalezena", url: "/404.html", content: hero("Stránka nenalezena", "Zkuste vyhledávání nebo hlavní rozcestníky.", [{ href: "/hledat/", label: "Hledat" }, { href: "/", label: "Domů" }]) }));
+}
+
+function mirrorDocs() {
+  const docs = path.join(ROOT, "docs");
+  fs.rmSync(docs, { recursive: true, force: true });
+  fs.mkdirSync(docs, { recursive: true });
+  const entries = fs.readdirSync(ROOT, { withFileTypes: true })
+    .filter((entry) => ![".git", "data", "scripts", "node_modules", "docs"].includes(entry.name))
+    .filter((entry) => !entry.name.endsWith(".json") || entry.name === "manifest.webmanifest");
+  for (const entry of entries) {
+    const source = path.join(ROOT, entry.name);
+    const target = path.join(docs, entry.name);
+    if (entry.isDirectory()) fs.cpSync(source, target, { recursive: true });
+    else if (entry.isFile() && /^(index|404)\.html$|^sitemap\.xml$|^robots\.txt$|^manifest\.webmanifest$|^sw\.js$|^llms\.txt$|^\.nojekyll$/.test(entry.name)) fs.copyFileSync(source, target);
+  }
+}
+
+function main() {
+  rmGenerated();
+  renderHome();
+  renderAreas();
+  renderTopics();
+  renderSeasons();
+  renderSituations();
+  renderSources();
+  renderSearch();
+  renderAudit();
+  renderAbout();
+  renderStaticAssets();
+  renderSitemap();
+  mirrorDocs();
+  console.log(`Built ${topics.length} topics, ${areas.length} areas, ${seasons.length} seasons, ${situations.length} situations.`);
+}
+
+main();

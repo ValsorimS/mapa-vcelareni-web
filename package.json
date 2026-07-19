@@ -1,0 +1,13 @@
+{
+  "name": "mapa-vcelareni-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Staticka mapa vcelareni pro zacatecniky a pokrocilejsi vcelare.",
+  "scripts": {
+    "build": "node build.js",
+    "check": "npm run build && node scripts/check-links.js",
+    "check:release": "npm run check"
+  },
+  "license": "UNLICENSED",
+  "devDependencies": {}
+}

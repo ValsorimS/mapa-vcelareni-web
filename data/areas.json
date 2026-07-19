@@ -1,0 +1,164 @@
+[
+  {
+    "id": "biologie-vcelstva",
+    "title": "Biologie včely a včelstva",
+    "level": "zaklady",
+    "summary": "Jak funguje včela, matka, trubec, dělnice a celé včelstvo jako jeden živý celek.",
+    "why": "Bez biologie včelstva se zásahy dělají naslepo. Včelař potřebuje vědět, co včely právě přirozeně řeší.",
+    "topics": [
+      {
+        "id": "role-ve-vcelstvu",
+        "title": "Role ve včelstvu",
+        "summary": "Matka, dělnice a trubci mají rozdílné úkoly a v průběhu roku se mění jejich význam.",
+        "know": ["pozná matku, dělnici a trubce", "chápe rozdíl mezi plodem, zásobami a včelami", "ví, proč včelstvo není jen součet jednotlivých včel"],
+        "practice": "Při prohlídce najít plod všech stádií, zásoby a prostor pro kladení.",
+        "mistake": "Začátečník hledá jen matku a nevšímá si celkového stavu plodu a zásob.",
+        "next": "Navazuje čtení plástu a základní prohlídka včelstva."
+      },
+      {
+        "id": "cteni-plastu",
+        "title": "Čtení plástu",
+        "summary": "Plást ukazuje stav včelstva: plod, zásoby, pyl, volné buňky i možné potíže.",
+        "know": ["rozliší vajíčka, larvy a zavíčkovaný plod", "pozná věnec zásob", "všímá si mezerovitosti plodu"],
+        "practice": "Vyfotit jeden plodový plást a popsat, co na něm je bez hledání matky.",
+        "mistake": "Rychlé rozebrání úlu bez vyhodnocení, co plásty říkají.",
+        "next": "Navazuje rozhodnutí, jestli včelstvo potřebuje prostor, krmení nebo klid."
+      }
+    ]
+  },
+  {
+    "id": "uly-vybaveni",
+    "title": "Úly, rámky a vybavení",
+    "level": "zaklady",
+    "summary": "Volba úlu, rámkové míry, pomůcek a bezpečné práce na stanovišti.",
+    "why": "Dobré vybavení neudělá dobrého včelaře, ale špatná volba umí zbytečně komplikovat každý zásah.",
+    "topics": [
+      {
+        "id": "volba-ulu",
+        "title": "Volba úlu a rámkové míry",
+        "summary": "Úl by měl odpovídat způsobu práce, fyzickým možnostem včelaře a dostupnosti místních zkušeností.",
+        "know": ["zná rozdíl mezi nástavkovým a jiným systémem", "chápe význam rámkové míry", "umí zohlednit váhu nástavků"],
+        "practice": "Zeptat se dvou místních včelařů, proč používají svůj systém a co by dnes zvolili jinak.",
+        "mistake": "Nakoupit vybavení podle reklamy bez ohledu na místní praxi a vlastní sílu.",
+        "next": "Navazuje založení stanoviště a první oddělek."
+      },
+      {
+        "id": "bezpecna-prohlidka",
+        "title": "Bezpečná prohlídka včelstva",
+        "summary": "Klidná práce, správný čas, kouř a příprava pomůcek snižují stres včel i včelaře.",
+        "know": ["připraví kuřák, rozpěrák a ochranné pomůcky", "vybere vhodné počasí", "pracuje pomalu a bez zbytečného mačkání včel"],
+        "practice": "Před otevřením úlu nahlas říct cíl prohlídky a po zásahu zapsat výsledek.",
+        "mistake": "Otevřít úl bez cíle a hledat problém až uvnitř.",
+        "next": "Navazuje evidence zásahů a sezónní plán."
+      }
+    ]
+  },
+  {
+    "id": "sezonni-prace",
+    "title": "Práce během roku",
+    "level": "praxe",
+    "summary": "Co sledovat od jarního rozvoje přes snůšku až po zakrmení a zimu.",
+    "why": "Ve včelařství je načasování často stejně důležité jako samotný zásah.",
+    "topics": [
+      {
+        "id": "jarni-rozvoj",
+        "title": "Jarní rozvoj",
+        "summary": "Na jaře se sleduje síla včelstva, zásoby, prostor a zdravotní stav po zimě.",
+        "know": ["pozná včelstvo, které se rozvíjí normálně", "hlídá zásoby", "neochlazuje plod zbytečně dlouhou prohlídkou"],
+        "practice": "Zapsat sílu, zásoby a plod při první vhodné jarní kontrole.",
+        "mistake": "Příliš brzké a dlouhé rozebírání včelstva za chladna.",
+        "next": "Navazuje rozšiřování prostoru a prevence rojení."
+      },
+      {
+        "id": "podleti-zakrmovani",
+        "title": "Podletí a zakrmování",
+        "summary": "Po snůšce se rozhoduje o síle zimní generace, zásobách a zdravotním tlaku.",
+        "know": ["ví, proč je podletí klíčové", "sleduje zásoby a prostor", "spojuje krmení se zdravotním plánem"],
+        "practice": "Po posledním medobraní vytvořit jednoduchý plán krmení a kontroly spadu.",
+        "mistake": "Řešit zimu až na podzim, kdy už je pozdě na silnou zimní generaci.",
+        "next": "Navazuje varroáza a zimování."
+      }
+    ]
+  },
+  {
+    "id": "rojeni-matky",
+    "title": "Rojení, matky a rozmnožování",
+    "level": "praxe",
+    "summary": "Jak rozumět rojové náladě, matečníkům, oddělkům a výměně matky.",
+    "why": "Rojení není selhání včel, ale přirozený rozmnožovací proces. Včelař ho potřebuje číst včas.",
+    "topics": [
+      {
+        "id": "rojova-nalada",
+        "title": "Rojová nálada",
+        "summary": "Rojová nálada se poznává podle síly včelstva, prostoru, matečníků a chování včel.",
+        "know": ["rozliší nouzový a rojový matečník v základních situacích", "chápe vliv prostoru", "ví, že samotné vyřezání matečníků často nestačí"],
+        "practice": "Při kontrole v rojovém období hledat příčinu, ne jen matečníky.",
+        "mistake": "Opakovaně trhat matečníky bez řešení prostoru a nálady včelstva.",
+        "next": "Navazuje tvorba oddělku a práce s matkou."
+      },
+      {
+        "id": "oddelek",
+        "title": "Oddělek",
+        "summary": "Oddělek je cesta k rozšíření chovu, záloze i zvládnutí rojové nálady.",
+        "know": ["ví, co oddělek potřebuje", "hlídá matku nebo matečník", "nepodcení zásoby a loupež"],
+        "practice": "S mentorem projít plán oddělku dřív, než začne rojová sezóna.",
+        "mistake": "Udělat slabý oddělek bez zásob a bez kontroly přijetí matky.",
+        "next": "Navazuje zimování mladého včelstva."
+      }
+    ]
+  },
+  {
+    "id": "zdravi-vcel",
+    "title": "Zdraví včel a nemoci",
+    "level": "odpovednost",
+    "summary": "Varroáza, sledování spadu, hygiena, podezřelé příznaky a kdy řešit veterinu.",
+    "why": "Zdraví včelstev je odpovědnost vůči vlastním včelám i okolním včelařům.",
+    "topics": [
+      {
+        "id": "varroaza-monitoring",
+        "title": "Varroáza a monitoring",
+        "summary": "Varroáza se neřídí pocitem. Potřebuje sledování, záznam a včasné rozhodnutí.",
+        "know": ["chápe význam spadu", "ví, že tlak roztoče se mění v čase", "nečeká jen na plošné léčení"],
+        "practice": "Zavést záznam spadu a zásahů pro každé včelstvo.",
+        "mistake": "Spoléhat se na to, že sousedům včely přežily, takže není třeba měřit.",
+        "next": "Navazuje zdravotní plán v podletí a zimě."
+      },
+      {
+        "id": "podezreni-na-nemoc",
+        "title": "Podezření na nemoc",
+        "summary": "Neobvyklý plod, zápach, slábnutí nebo hromadné úhyny je potřeba řešit opatrně a včas.",
+        "know": ["nepřeváží podezřelý materiál", "fotí a zapisuje nález", "ví, kdy kontaktovat zkušeného včelaře nebo veterinární správu"],
+        "practice": "Připravit si kontakt na místního důvěrníka, mentora a veterinární správu.",
+        "mistake": "Zametat příznaky pod koberec nebo přesouvat rámky mezi včelstvy.",
+        "next": "Navazuje hygiena provozu a práce se zdroji SVS."
+      }
+    ]
+  },
+  {
+    "id": "produkty-legislativa",
+    "title": "Produkty, evidence a legislativa",
+    "level": "odpovednost",
+    "summary": "Med, vosk, prodej ze dvora, evidence stanoviště a základní povinnosti chovatele.",
+    "why": "Včelaření nekončí u úlu. Produkty i chov mají hygienické, evidenční a právní souvislosti.",
+    "topics": [
+      {
+        "id": "medobrani-hygiena",
+        "title": "Medobraní a hygiena",
+        "summary": "Medobraní má být šetrné ke včelám, čisté pro med a promyšlené kvůli zásobám.",
+        "know": ["pozná zralý med", "nebere včelám zásoby bez náhrady", "udržuje čisté nádoby a prostor"],
+        "practice": "Před medobraním sepsat vybavení, nádoby, prostor a plán vrácení či doplnění zásob.",
+        "mistake": "Brát med podle kalendáře místo podle zralosti a stavu včelstva.",
+        "next": "Navazuje podletí, krmení a evidence produktů."
+      },
+      {
+        "id": "evidence-stanoviste",
+        "title": "Evidence stanoviště a povinnosti",
+        "summary": "Chov včel má evidenční a veterinární souvislosti, které se vyplatí řešit hned na začátku.",
+        "know": ["ví, že stanoviště a včelstva se evidují", "hlídá lokální veterinární pravidla", "rozlišuje hobby chov a prodej"],
+        "practice": "Založit složku nebo tabulku pro stanoviště, počty včelstev, zásahy a kontakty.",
+        "mistake": "Řešit povinnosti až ve chvíli prodeje medu nebo zdravotního problému.",
+        "next": "Navazuje zdroje SVS, místní organizace a mentor."
+      }
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "jaro",
+    "title": "Jaro",
+    "months": "březen-duben",
+    "summary": "Kontrola po zimě, zásoby, síla včelstva a opatrné rozšiřování.",
+    "checklist": ["ověřit prolet a sílu včelstva", "zkontrolovat zásoby bez dlouhého chlazení plodu", "zapsat stav každého úlu", "připravit rámky a nástavky"],
+    "risks": ["příliš brzké rozebírání", "hlad včelstva", "podcenění slabých včelstev"],
+    "topics": ["jarni-rozvoj", "cteni-plastu", "bezpecna-prohlidka"]
+  },
+  {
+    "id": "snuska",
+    "title": "Snůška",
+    "months": "duben-červen",
+    "summary": "Prostor, síla včelstva, medníky a průběžné čtení nálady včel.",
+    "checklist": ["hlídat prostor pro plod i med", "přidat medník včas", "sledovat rojovou náladu", "nezasahovat zbytečně během intenzivní práce včel"],
+    "risks": ["pozdní rozšíření", "zbytečné rušení", "přehlédnutí matečníků"],
+    "topics": ["rojova-nalada", "jarni-rozvoj", "medobrani-hygiena"]
+  },
+  {
+    "id": "rojeni",
+    "title": "Rojové období",
+    "months": "květen-červen",
+    "summary": "Čas, kdy včelstva přirozeně míří k rozmnožení a včelař musí číst příčiny.",
+    "checklist": ["kontrolovat prostor", "rozlišovat typ matečníků", "mít plán pro oddělek", "neřešit rojení jen vyřezáváním matečníků"],
+    "risks": ["ztráta roje", "oslabení včelstva", "poškození matečníků bez plánu"],
+    "topics": ["rojova-nalada", "oddelek", "role-ve-vcelstvu"]
+  },
+  {
+    "id": "medobrani",
+    "title": "Medobraní",
+    "months": "červen-červenec",
+    "summary": "Zralý med, čistá práce a kontrola, aby včelstvo nezůstalo bez zásob.",
+    "checklist": ["ověřit zralost medu", "připravit čisté nádoby a prostor", "nebrat vše bez ohledu na počasí", "po medobraní zkontrolovat zásoby"],
+    "risks": ["nezralý med", "loupež", "hlad po odebrání medu"],
+    "topics": ["medobrani-hygiena", "podleti-zakrmovani"]
+  },
+  {
+    "id": "podleti",
+    "title": "Podletí",
+    "months": "červenec-září",
+    "summary": "Nejdůležitější období pro zimní generaci, zásoby a zdravotní tlak.",
+    "checklist": ["sledovat varroázu", "naplánovat krmení", "udržet dost prostoru pro zimní generaci", "zapisovat zásahy"],
+    "risks": ["pozdní řešení roztoče", "slabá zimní generace", "loupež při krmení"],
+    "topics": ["podleti-zakrmovani", "varroaza-monitoring", "evidence-stanoviste"]
+  },
+  {
+    "id": "zima",
+    "title": "Zima",
+    "months": "listopad-únor",
+    "summary": "Klid, kontrola stanoviště, vyhodnocení sezóny a příprava dalšího roku.",
+    "checklist": ["nerušit včelstva bez důvodu", "kontrolovat poškození úlů a česna", "vyhodnotit záznamy", "připravit vybavení"],
+    "risks": ["zbytečné rušení", "myši a vlhkost", "chybějící plán na jaro"],
+    "topics": ["podleti-zakrmovani", "varroaza-monitoring", "volba-ulu"]
+  }
+]
