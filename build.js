@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = __dirname;
-const OUT_DIRS = ["oblasti", "tema", "sezony", "kalendar", "situace", "zdravi", "prednasky", "zdroje", "hledat", "audit", "o-mape", "assets", "docs"];
+const OUT_DIRS = ["oblasti", "tema", "sezony", "kalendar", "zacatecnik", "situace", "zdravi", "prednasky", "zdroje", "hledat", "audit", "o-mape", "assets", "docs"];
 const SITE = {
   title: "Mapa včelaření",
   description: "Praktická mapa včelaření: co se naučit, co dělat v sezoně a jak řešit běžné situace v úlu.",
@@ -18,6 +18,7 @@ const sources = readJson("sources.json");
 const months = readJson("months.json");
 const healthItems = readJson("health.json");
 const talks = readJson("talks.json");
+const beginner = readJson("beginner.json");
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 
 function normalizeTopic(topic, area) {
@@ -38,6 +39,8 @@ function normalizeTopic(topic, area) {
 
 const topics = areas.flatMap((area) => area.topics.map((topic) => normalizeTopic(topic, area)));
 const topicById = new Map(topics.map((topic) => [topic.id, topic]));
+const monthById = new Map(months.map((month) => [month.id, month]));
+const situationById = new Map(situations.map((situation) => [situation.id, situation]));
 
 function ensureDir(dir) {
   fs.mkdirSync(path.join(ROOT, dir), { recursive: true });
@@ -116,6 +119,7 @@ function page({ title, description = SITE.description, url = "/", nav = "", cont
         <a href="/oblasti/">Oblasti</a>
         <a href="/sezony/">Sezóny</a>
         <a href="/kalendar/">Kalendář</a>
+        <a href="/zacatecnik/">Začátečník</a>
         <a href="/situace/">Situace</a>
         <a href="/zdravi/">Zdraví</a>
         <a href="/prednasky/">Přednášky</a>
@@ -181,6 +185,14 @@ function linkedSources(ids = []) {
     .join("");
 }
 
+function linkedSituations(ids = []) {
+  return ids
+    .map((id) => situationById.get(id))
+    .filter(Boolean)
+    .map((situation) => `<a class="pill" href="/situace/${situation.id}/">${esc(situation.title)}</a>`)
+    .join("");
+}
+
 function printButton() {
   return `<p class="print-hide"><button class="button" type="button" onclick="window.print()">Tisknout</button></p>`;
 }
@@ -192,13 +204,14 @@ function renderHome() {
     content: `${hero("Mapa včelaření", "Co se naučit, co udělat v sezoně a jak se rozhodnout, když v úlu něco nesedí.", [
       { href: "/kalendar/", label: "Co řešit teď" },
       { href: "/situace/", label: "Mám problém v úlu" },
-      { href: "/oblasti/", label: "Učit se podle osnovy" }
+      { href: "/zacatecnik/", label: "Jsem začátečník" }
     ])}
     <section class="section">
       <h2>Začněte podle potřeby</h2>
       ${cardGrid([
         `<article class="card"><h3><a href="/situace/chci-zacit-vcelarit/">Chci začít včelařit</a></h3><p>Stanoviště, mentor, úl, první povinnosti.</p></article>`,
         `<article class="card"><h3><a href="/kalendar/">Práce podle měsíce</a></h3><p>Leden až prosinec: co sledovat, čemu se vyhnout a jaká jsou rizika.</p></article>`,
+        `<article class="card"><h3><a href="/zacatecnik/">Jsem začátečník</a></h3><p>Rychlé rozhodnutí podle měsíce a situace v úlu.</p></article>`,
         `<article class="card"><h3><a href="/prednasky/vcely-rybarsky-tabor-10-let/">Přednáška pro děti</a></h3><p>Osnova, věkové varianty a tahák bez techniky.</p></article>`,
         `<article class="card"><h3><a href="/situace/vysoky-spad-varroazy/">Vysoký spad varroázy</a></h3><p>Jak postupovat, co si zapsat a kdy hledat pomoc.</p></article>`,
         `<article class="card"><h3><a href="/hledat/">Vyhledat téma</a></h3><p>Rychle najděte zásoby, oddělek, rojení nebo evidenci.</p></article>`
@@ -361,6 +374,90 @@ function renderMonths() {
       <section class="section">
         <h2>Navázaná témata</h2>
         <div class="pill-list">${linkedTopics(month.topics)}</div>
+      </section>`
+    }));
+  }
+}
+
+function renderBeginner() {
+  write("zacatecnik/index.html", page({
+    title: beginner.title,
+    url: "/zacatecnik/",
+    description: beginner.summary,
+    content: `${hero(beginner.title, beginner.summary, [
+      { href: "/zacatecnik/#mesice", label: "Vybrat měsíc" },
+      { href: "/situace/", label: "Mám problém v úlu" },
+      { href: "/kalendar/", label: "Celý kalendář" }
+    ])}
+    <section class="section split">
+      <article>
+        <h2>Než zasáhnete</h2>
+        ${list(beginner.principles)}
+      </article>
+      <article>
+        <h2>Rychlé situace</h2>
+        ${cardGrid(beginner.situationAdvice.map((item) => {
+          const situation = situationById.get(item.situationId);
+          return `<article class="card">
+            <h3><a href="/situace/${esc(item.situationId)}/">${esc(situation?.title || item.situationId)}</a></h3>
+            <p>${esc(item.when)}</p>
+            <p class="small"><strong>První krok:</strong> ${esc(item.firstStep)}</p>
+          </article>`;
+        }))}
+      </article>
+    </section>
+    <section class="section" id="mesice">
+      <h2>Podle měsíce</h2>
+      ${cardGrid(beginner.monthAdvice.map((advice) => {
+        const month = monthById.get(advice.monthId);
+        return `<article class="card">
+          <p class="meta">${esc(month?.title || advice.monthId)}</p>
+          <h3><a href="/zacatecnik/${esc(advice.monthId)}/">${esc(advice.priority)}</a></h3>
+          <p>${esc(advice.firstStep)}</p>
+          <p class="small"><strong>Kdy volat pomoc:</strong> ${esc(advice.callHelp)}</p>
+        </article>`;
+      }))}
+    </section>`
+  }));
+
+  for (const advice of beginner.monthAdvice) {
+    const month = monthById.get(advice.monthId);
+    if (!month) continue;
+    write(`zacatecnik/${advice.monthId}/index.html`, page({
+      title: `Začátečník v měsíci ${month.title}`,
+      url: `/zacatecnik/${advice.monthId}/`,
+      description: `${month.title}: ${advice.priority}`,
+      content: `${hero(`Začátečník: ${month.title}`, advice.priority, [
+        { href: "/zacatecnik/", label: "Začátečnický rozcestník" },
+        { href: `/kalendar/${month.id}/`, label: "Celý měsíc" }
+      ])}
+      <section class="section split">
+        <article>
+          <h2>První bezpečný krok</h2>
+          <p>${esc(advice.firstStep)}</p>
+          <h2>Co sledovat</h2>
+          ${list(month.checklist)}
+        </article>
+        <article>
+          <h2>Co teď nedělat</h2>
+          ${list(month.dont)}
+          <h2>Kdy volat pomoc</h2>
+          <p>${esc(advice.callHelp)}</p>
+        </article>
+      </section>
+      <section class="section muted narrow">
+        <h2>Rizika měsíce</h2>
+        ${list(month.risks)}
+      </section>
+      <section class="section split">
+        <article>
+          <h2>Typické situace</h2>
+          <div class="pill-list">${linkedSituations(advice.situationIds)}</div>
+        </article>
+        <article>
+          <h2>Navázaná témata</h2>
+          <div class="pill-list">${linkedTopics(month.topics)}</div>
+        </article>
       </section>`
     }));
   }
@@ -672,6 +769,7 @@ function renderSearch() {
         <button data-filter="topic">Témata</button>
         <button data-filter="season">Sezóny</button>
         <button data-filter="month">Měsíce</button>
+        <button data-filter="beginner">Začátečník</button>
         <button data-filter="situation">Situace</button>
         <button data-filter="health">Zdraví</button>
         <button data-filter="talk">Přednášky</button>
@@ -704,6 +802,7 @@ function renderAudit() {
       <article class="metric"><strong>${topics.length}</strong><span>témat</span></article>
       <article class="metric"><strong>${months.length}</strong><span>měsíců</span></article>
       <article class="metric"><strong>${healthItems.length}</strong><span>zdravotních témat</span></article>
+      <article class="metric"><strong>${beginner.monthAdvice.length}</strong><span>měsíců pro začátečníka</span></article>
       <article class="metric"><strong>${talks.length}</strong><span>přednášek</span></article>
     </section>
     <section class="section">
@@ -744,6 +843,11 @@ function renderStaticAssets() {
     ...months.map((month) => ({ type: "month", title: month.title, text: `${month.summary} ${month.risks.join(" ")} ${month.checklist.join(" ")}`, url: publicPath(`/kalendar/${month.id}/`) })),
     ...situations.map((situation) => ({ type: "situation", title: situation.title, text: `${situation.summary} ${situation.warning} ${situation.steps.join(" ")}`, url: publicPath(`/situace/${situation.id}/`) })),
     ...healthItems.map((item) => ({ type: "health", title: item.title, text: `${item.summary} ${item.signals.join(" ")} ${item.do.join(" ")}`, url: publicPath(`/zdravi/${item.id}/`) })),
+    { type: "beginner", title: beginner.title, text: `${beginner.summary} ${beginner.principles.join(" ")} ${beginner.monthAdvice.map((item) => `${item.priority} ${item.firstStep}`).join(" ")}`, url: publicPath("/zacatecnik/") },
+    ...beginner.monthAdvice.map((advice) => {
+      const month = monthById.get(advice.monthId);
+      return { type: "beginner", title: `Začátečník: ${month?.title || advice.monthId}`, text: `${advice.priority} ${advice.firstStep} ${advice.callHelp}`, url: publicPath(`/zacatecnik/${advice.monthId}/`) };
+    }),
     ...talks.map((talk) => ({ type: "talk", title: talk.title, text: `${talk.summary} ${talk.audience} ${talk.goal} ${talk.outline.map((part) => `${part.title} ${part.points.join(" ")}`).join(" ")} ${talk.handout?.coreMessage || ""} ${talk.worksheet?.title || ""}`, url: publicPath(`/prednasky/${talk.id}/`) })),
     ...areas.map((area) => ({ type: "area", title: area.title, text: `${area.summary} ${area.why}`, url: publicPath(`/oblasti/${area.id}/`) }))
   ];
@@ -763,7 +867,7 @@ function renderStaticAssets() {
   const searchInput = document.querySelector("#search-input");
   const results = document.querySelector("#search-results");
   let filter = "all";
-  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", situation: "Situace", health: "Zdraví", talk: "Přednáška", area: "Oblast" };
+  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", beginner: "Začátečník", situation: "Situace", health: "Zdraví", talk: "Přednáška", area: "Oblast" };
   function renderSearch() {
     if (!searchInput || !results || !window.SEARCH_DATA) return;
     const q = searchInput.value.trim().toLowerCase();
@@ -801,7 +905,7 @@ function renderStaticAssets() {
   }, null, 2));
   write("sw.js", `const CACHE = "mapa-vcelareni-v1";
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["${SITE.basePath}/", "${SITE.basePath}/oblasti/", "${SITE.basePath}/sezony/", "${SITE.basePath}/kalendar/", "${SITE.basePath}/situace/", "${SITE.basePath}/zdravi/", "${SITE.basePath}/prednasky/", "${SITE.basePath}/hledat/", "${SITE.basePath}/assets/style.css", "${SITE.basePath}/assets/app.js", "${SITE.basePath}/assets/search-data.js"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["${SITE.basePath}/", "${SITE.basePath}/oblasti/", "${SITE.basePath}/sezony/", "${SITE.basePath}/kalendar/", "${SITE.basePath}/zacatecnik/", "${SITE.basePath}/situace/", "${SITE.basePath}/zdravi/", "${SITE.basePath}/prednasky/", "${SITE.basePath}/hledat/", "${SITE.basePath}/assets/style.css", "${SITE.basePath}/assets/app.js", "${SITE.basePath}/assets/search-data.js"])));
 });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
@@ -822,6 +926,8 @@ function renderSitemap() {
     ...seasons.map((season) => `/sezony/${season.id}/`),
     "/kalendar/",
     ...months.map((month) => `/kalendar/${month.id}/`),
+    "/zacatecnik/",
+    ...beginner.monthAdvice.map((advice) => `/zacatecnik/${advice.monthId}/`),
     "/situace/",
     ...situations.map((situation) => `/situace/${situation.id}/`),
     "/zdravi/",
@@ -860,6 +966,7 @@ function main() {
   renderTopics();
   renderSeasons();
   renderMonths();
+  renderBeginner();
   renderSituations();
   renderHealth();
   renderTalks();

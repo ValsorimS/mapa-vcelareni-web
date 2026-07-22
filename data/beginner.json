@@ -1,0 +1,138 @@
+{
+  "title": "Jsem začátečník. Co dělat teď?",
+  "summary": "Rychlá orientace pro první roky včelaření podle měsíce a podle situace v úlu.",
+  "principles": [
+    "Nejdřív pozorovat a zapsat, potom zasahovat.",
+    "Každý zásah má mít důvod: zásoby, prostor, zdraví, matka nebo bezpečnost.",
+    "Když si nejste jistí u zdraví, plodu nebo matky, je lepší fotit a poradit se.",
+    "Kalendář je vodítko, ale rozhoduje počasí, síla včelstva a místní podmínky."
+  ],
+  "monthAdvice": [
+    {
+      "monthId": "leden",
+      "priority": "Klid včelstev a příprava sezony.",
+      "firstStep": "Zvenku zkontrolovat česna, poškození úlů a zapsat, co je potřeba připravit.",
+      "callHelp": "Když máte podezření na hlad, poškozený úl nebo silné rušení včelstva.",
+      "situationIds": ["vcely-nemaji-zasoby", "chci-zacit-vcelarit"]
+    },
+    {
+      "monthId": "unor",
+      "priority": "Sledovat prolet a neuspěchat zásahy.",
+      "firstStep": "Při teplejším dnu jen pozorovat let a případně šetrně ověřit zásoby.",
+      "callHelp": "Když je úl podezřele lehký, včely nevyletují jako ostatní nebo jsou vidět známky poškození.",
+      "situationIds": ["vcely-nemaji-zasoby", "chci-zacit-vcelarit"]
+    },
+    {
+      "monthId": "brezen",
+      "priority": "První opatrné čtení stavu po zimě.",
+      "firstStep": "Vhodný teplý den ověřit zásoby, sílu a plod bez dlouhého chlazení.",
+      "callHelp": "Když nevidíte plod, včelstvo je slabé, nemá zásoby nebo nevíte, jestli zasáhnout.",
+      "situationIds": ["vcely-nemaji-zasoby", "v-ulu-neni-matka"]
+    },
+    {
+      "monthId": "duben",
+      "priority": "Rozvoj, prostor a pravidelné záznamy.",
+      "firstStep": "Zapsat sílu, zásoby, prostor pro plod a plán další kontroly.",
+      "callHelp": "Když včelstvo zaostává, nemá zásoby nebo si nejste jistí rozšířením prostoru.",
+      "situationIds": ["vcely-nemaji-zasoby", "koupil-jsem-oddelek"]
+    },
+    {
+      "monthId": "kveten",
+      "priority": "Prostor, rojová nálada a plán pro oddělek.",
+      "firstStep": "Při kontrole sledovat matečníky, prostor a náladu včelstva.",
+      "callHelp": "Když najdete matečníky a nevíte, jestli jde o rojení, tichou výměnu nebo nouzový stav.",
+      "situationIds": ["vcely-se-roji", "v-ulu-neni-matka", "koupil-jsem-oddelek"]
+    },
+    {
+      "monthId": "cerven",
+      "priority": "Snůška, oddělky a zralost medu.",
+      "firstStep": "Ověřit zralost medu, zásoby a stav oddělků bez zbytečného rušení.",
+      "callHelp": "Když oddělek slábne, chybí plod, nebo si nejste jistí medobraním.",
+      "situationIds": ["koupil-jsem-oddelek", "v-ulu-neni-matka", "po-medobrani"]
+    },
+    {
+      "monthId": "cervenec",
+      "priority": "Po medobraní začíná příprava zimní generace.",
+      "firstStep": "Zkontrolovat zásoby po medobraní a zahájit monitoring varroázy.",
+      "callHelp": "Když je vysoký spad, slabé včelstvo, loupež nebo nejistota v krmení.",
+      "situationIds": ["po-medobrani", "vysoky-spad-varroazy", "vcely-nemaji-zasoby"]
+    },
+    {
+      "monthId": "srpen",
+      "priority": "Zásoby, varroáza a ochrana před loupeží.",
+      "firstStep": "Zapsat krmení, sledovat spad a zúžit česna u rizikových včelstev.",
+      "callHelp": "Když se rozjíždí loupež, včelstvo slábne nebo nevíte, jak postupovat proti varroáze.",
+      "situationIds": ["vysoky-spad-varroazy", "vcely-nemaji-zasoby", "podezreni-na-nemoc"]
+    },
+    {
+      "monthId": "zari",
+      "priority": "Dotažení zásob a kontrola účinku zdravotních opatření.",
+      "firstStep": "Ověřit zásoby, sílu včelstev a zapsat výsledek monitoringu.",
+      "callHelp": "Když je včelstvo slabé, zásoby nestačí nebo spad zůstává vysoký.",
+      "situationIds": ["vysoky-spad-varroazy", "vcely-nemaji-zasoby", "podezreni-na-nemoc"]
+    },
+    {
+      "monthId": "rijen",
+      "priority": "Klid, česna, hygiena a příprava na zimu.",
+      "firstStep": "Zvenku zkontrolovat česna, vlhkost, poškození a uložené dílo.",
+      "callHelp": "Když je podezření na myši, vlhkost, slabé včelstvo nebo nechráněné dílo.",
+      "situationIds": ["vcely-nemaji-zasoby", "podezreni-na-nemoc"]
+    },
+    {
+      "monthId": "listopad",
+      "priority": "Nechat včely v klidu a ověřit aktuální pravidla.",
+      "firstStep": "Nerušit úl, připravit záznamy a ověřit aktuální veterinární postupy.",
+      "callHelp": "Když si nejste jistí zdravotním postupem nebo vidíte neobvyklé úhyny.",
+      "situationIds": ["vysoky-spad-varroazy", "podezreni-na-nemoc"]
+    },
+    {
+      "monthId": "prosinec",
+      "priority": "Vyhodnocení roku a plán další sezony.",
+      "firstStep": "Uzavřít deník, vypsat chyby sezony a připravit nákup nebo opravy vybavení.",
+      "callHelp": "Když máte podezření na hlad, poškození úlů nebo nevíte, co vyhodnotit z deníku.",
+      "situationIds": ["vcely-nemaji-zasoby", "chci-zacit-vcelarit"]
+    }
+  ],
+  "situationAdvice": [
+    {
+      "situationId": "chci-zacit-vcelarit",
+      "when": "Ještě nemáte včely nebo plánujete první sezonu.",
+      "firstStep": "Najít místního mentora a ověřit stanoviště dřív než nákup včel."
+    },
+    {
+      "situationId": "koupil-jsem-oddelek",
+      "when": "Máte nové mladé včelstvo a nevíte, jak často ho kontrolovat.",
+      "firstStep": "Dát mu klid, zkontrolovat zásoby a plod podle plánu, ne každý den."
+    },
+    {
+      "situationId": "vcely-se-roji",
+      "when": "Vidíte matečníky, shluk včel nebo neklid v rojovém období.",
+      "firstStep": "Neřezat matečníky naslepo; nejdřív zjistit prostor, typ matečníků a stav matky."
+    },
+    {
+      "situationId": "v-ulu-neni-matka",
+      "when": "Nenašli jste matku nebo chybí jasný plod.",
+      "firstStep": "Hledat vajíčka a mladé larvy, ne samotnou matku za každou cenu."
+    },
+    {
+      "situationId": "vysoky-spad-varroazy",
+      "when": "Na podložce je hodně roztočů nebo včelstvo v podletí slábne.",
+      "firstStep": "Zapsat hodnotu, délku měření a ověřit postup podle aktuálních pravidel."
+    },
+    {
+      "situationId": "vcely-nemaji-zasoby",
+      "when": "Úl je lehký, zásoby chybí nebo po medobraní hrozí hlad.",
+      "firstStep": "Ověřit skutečné zásoby a krmit způsobem vhodným pro období a sílu včelstva."
+    },
+    {
+      "situationId": "po-medobrani",
+      "when": "Odebrali jste med a nevíte, co dál.",
+      "firstStep": "Zkontrolovat zásoby, spustit plán podletí a sledovat varroázu."
+    },
+    {
+      "situationId": "podezreni-na-nemoc",
+      "when": "Vidíte divný plod, zápach, hromadné úhyny nebo rychlé slábnutí.",
+      "firstStep": "Nepřesouvat materiál mezi úly, fotit, zapsat nález a poradit se."
+    }
+  ]
+}

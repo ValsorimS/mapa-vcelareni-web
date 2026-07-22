@@ -576,6 +576,84 @@ window.SEARCH_DATA = [
     "url": "/mapa-vcelareni-web/zdravi/otrava/"
   },
   {
+    "type": "beginner",
+    "title": "Jsem začátečník. Co dělat teď?",
+    "text": "Rychlá orientace pro první roky včelaření podle měsíce a podle situace v úlu. Nejdřív pozorovat a zapsat, potom zasahovat. Každý zásah má mít důvod: zásoby, prostor, zdraví, matka nebo bezpečnost. Když si nejste jistí u zdraví, plodu nebo matky, je lepší fotit a poradit se. Kalendář je vodítko, ale rozhoduje počasí, síla včelstva a místní podmínky. Klid včelstev a příprava sezony. Zvenku zkontrolovat česna, poškození úlů a zapsat, co je potřeba připravit. Sledovat prolet a neuspěchat zásahy. Při teplejším dnu jen pozorovat let a případně šetrně ověřit zásoby. První opatrné čtení stavu po zimě. Vhodný teplý den ověřit zásoby, sílu a plod bez dlouhého chlazení. Rozvoj, prostor a pravidelné záznamy. Zapsat sílu, zásoby, prostor pro plod a plán další kontroly. Prostor, rojová nálada a plán pro oddělek. Při kontrole sledovat matečníky, prostor a náladu včelstva. Snůška, oddělky a zralost medu. Ověřit zralost medu, zásoby a stav oddělků bez zbytečného rušení. Po medobraní začíná příprava zimní generace. Zkontrolovat zásoby po medobraní a zahájit monitoring varroázy. Zásoby, varroáza a ochrana před loupeží. Zapsat krmení, sledovat spad a zúžit česna u rizikových včelstev. Dotažení zásob a kontrola účinku zdravotních opatření. Ověřit zásoby, sílu včelstev a zapsat výsledek monitoringu. Klid, česna, hygiena a příprava na zimu. Zvenku zkontrolovat česna, vlhkost, poškození a uložené dílo. Nechat včely v klidu a ověřit aktuální pravidla. Nerušit úl, připravit záznamy a ověřit aktuální veterinární postupy. Vyhodnocení roku a plán další sezony. Uzavřít deník, vypsat chyby sezony a připravit nákup nebo opravy vybavení.",
+    "url": "/mapa-vcelareni-web/zacatecnik/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Leden",
+    "text": "Klid včelstev a příprava sezony. Zvenku zkontrolovat česna, poškození úlů a zapsat, co je potřeba připravit. Když máte podezření na hlad, poškozený úl nebo silné rušení včelstva.",
+    "url": "/mapa-vcelareni-web/zacatecnik/leden/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Únor",
+    "text": "Sledovat prolet a neuspěchat zásahy. Při teplejším dnu jen pozorovat let a případně šetrně ověřit zásoby. Když je úl podezřele lehký, včely nevyletují jako ostatní nebo jsou vidět známky poškození.",
+    "url": "/mapa-vcelareni-web/zacatecnik/unor/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Březen",
+    "text": "První opatrné čtení stavu po zimě. Vhodný teplý den ověřit zásoby, sílu a plod bez dlouhého chlazení. Když nevidíte plod, včelstvo je slabé, nemá zásoby nebo nevíte, jestli zasáhnout.",
+    "url": "/mapa-vcelareni-web/zacatecnik/brezen/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Duben",
+    "text": "Rozvoj, prostor a pravidelné záznamy. Zapsat sílu, zásoby, prostor pro plod a plán další kontroly. Když včelstvo zaostává, nemá zásoby nebo si nejste jistí rozšířením prostoru.",
+    "url": "/mapa-vcelareni-web/zacatecnik/duben/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Květen",
+    "text": "Prostor, rojová nálada a plán pro oddělek. Při kontrole sledovat matečníky, prostor a náladu včelstva. Když najdete matečníky a nevíte, jestli jde o rojení, tichou výměnu nebo nouzový stav.",
+    "url": "/mapa-vcelareni-web/zacatecnik/kveten/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Červen",
+    "text": "Snůška, oddělky a zralost medu. Ověřit zralost medu, zásoby a stav oddělků bez zbytečného rušení. Když oddělek slábne, chybí plod, nebo si nejste jistí medobraním.",
+    "url": "/mapa-vcelareni-web/zacatecnik/cerven/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Červenec",
+    "text": "Po medobraní začíná příprava zimní generace. Zkontrolovat zásoby po medobraní a zahájit monitoring varroázy. Když je vysoký spad, slabé včelstvo, loupež nebo nejistota v krmení.",
+    "url": "/mapa-vcelareni-web/zacatecnik/cervenec/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Srpen",
+    "text": "Zásoby, varroáza a ochrana před loupeží. Zapsat krmení, sledovat spad a zúžit česna u rizikových včelstev. Když se rozjíždí loupež, včelstvo slábne nebo nevíte, jak postupovat proti varroáze.",
+    "url": "/mapa-vcelareni-web/zacatecnik/srpen/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Září",
+    "text": "Dotažení zásob a kontrola účinku zdravotních opatření. Ověřit zásoby, sílu včelstev a zapsat výsledek monitoringu. Když je včelstvo slabé, zásoby nestačí nebo spad zůstává vysoký.",
+    "url": "/mapa-vcelareni-web/zacatecnik/zari/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Říjen",
+    "text": "Klid, česna, hygiena a příprava na zimu. Zvenku zkontrolovat česna, vlhkost, poškození a uložené dílo. Když je podezření na myši, vlhkost, slabé včelstvo nebo nechráněné dílo.",
+    "url": "/mapa-vcelareni-web/zacatecnik/rijen/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Listopad",
+    "text": "Nechat včely v klidu a ověřit aktuální pravidla. Nerušit úl, připravit záznamy a ověřit aktuální veterinární postupy. Když si nejste jistí zdravotním postupem nebo vidíte neobvyklé úhyny.",
+    "url": "/mapa-vcelareni-web/zacatecnik/listopad/"
+  },
+  {
+    "type": "beginner",
+    "title": "Začátečník: Prosinec",
+    "text": "Vyhodnocení roku a plán další sezony. Uzavřít deník, vypsat chyby sezony a připravit nákup nebo opravy vybavení. Když máte podezření na hlad, poškození úlů nebo nevíte, co vyhodnotit z deníku.",
+    "url": "/mapa-vcelareni-web/zacatecnik/prosinec/"
+  },
+  {
     "type": "talk",
     "title": "Včely pro rybářský tábor",
     "text": "Hotová osnova přednášky pro děti na rybářském táboře: jak zaujmout, co ukázat a jak mluvit i bez techniky. děti kolem 10 let Děti si mají odnést, že včela není jen med a žihadlo, ale důležitý hmyz propojený s krajinou, vodou, rostlinami a tím, co lidé jedí. Háček: co mají společného včely, voda a ryby včely potřebují krajinu s květy a čistou vodou ryby potřebují zdravé okolí vody, hmyz a rostliny když krajina funguje, mají v ní místo včely, ryby i lidé Kdo bydlí v úlu matka klade vajíčka, ale neřídí úl jako královna z pohádky dělnice během života mění práci: uklízí, krmí, staví, hlídá a létá trubci mají jinou roli a nejsou to líné včely bez významu Jak včela najde květ a proč se vrací domů včela sbírá nektar, pyl, vodu a pryskyřice při návštěvě květů přenáší pyl a pomáhá rostlinám vytvořit plody a semena včely si pamatují cestu a umí ostatním předat informaci o dobrém místě Med, vosk a plást med je zásoba energie pro včely, ne jen sladkost pro člověka vosk je stavební materiál úlu plást je spíž, školka i obytný prostor najednou Proč včela bodne a jak se u ní chovat včela většinou bodá, když brání sebe nebo úl mávání rukama a křik situaci zhoršují klid, pomalý pohyb a odstup jsou nejlepší obrana Co může pro včely udělat dítě nešlapat po kvetoucích místech zbytečně nechat někde kvést pampelišky, jetel nebo byliny dát pozor na hmyz u vody a neházet po něm věci ptát se dospělých, co se v přírodě děje, místo okamžitého ničení Včely nejsou jen med a žihadlo. Jsou součástí zdravé krajiny stejně jako voda, rostliny, hmyz a ryby. Pracovní list pro děti",

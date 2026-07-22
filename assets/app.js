@@ -12,7 +12,7 @@
   const searchInput = document.querySelector("#search-input");
   const results = document.querySelector("#search-results");
   let filter = "all";
-  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", situation: "Situace", health: "Zdraví", talk: "Přednáška", area: "Oblast" };
+  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", beginner: "Začátečník", situation: "Situace", health: "Zdraví", talk: "Přednáška", area: "Oblast" };
   function renderSearch() {
     if (!searchInput || !results || !window.SEARCH_DATA) return;
     const q = searchInput.value.trim().toLowerCase();

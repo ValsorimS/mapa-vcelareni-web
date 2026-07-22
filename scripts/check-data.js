@@ -11,6 +11,7 @@ const months = readJson("months.json");
 const healthItems = readJson("health.json");
 const sources = readJson("sources.json");
 const talks = readJson("talks.json");
+const beginner = readJson("beginner.json");
 const sourceIds = new Set(sources.map((source) => source.id));
 
 const errors = [];
@@ -65,6 +66,8 @@ for (const area of areas) {
 
 requireUnique(topics, "id", "topics");
 const topicIds = new Set(topics.map((topic) => topic.id));
+const monthIds = new Set(months.map((month) => month.id));
+const situationIds = new Set(situations.map((situation) => situation.id));
 
 function requireTopicLinks(ids, label) {
   requireArray({ topics: ids }, "topics", 1, label);
@@ -77,6 +80,11 @@ if (topics.length < 60) fail(`expected at least 60 topics, got ${topics.length}`
 if (months.length !== 12) fail(`expected 12 months, got ${months.length}`);
 if (healthItems.length < 6) fail(`expected at least 6 health items, got ${healthItems.length}`);
 if (talks.length < 1) fail("expected at least 1 talk");
+requireText(beginner, "title", "beginner");
+requireText(beginner, "summary", "beginner");
+requireArray(beginner, "principles", 3, "beginner");
+requireArray(beginner, "monthAdvice", 12, "beginner");
+requireArray(beginner, "situationAdvice", 4, "beginner");
 
 for (const season of seasons) {
   const label = `season ${season.id}`;
@@ -105,6 +113,27 @@ for (const situation of situations) {
   requireArray(situation, "ask", 2, label);
   requireText(situation, "warning", label);
   requireTopicLinks(situation.topics, label);
+}
+
+for (const advice of beginner.monthAdvice) {
+  const label = `beginner month ${advice.monthId}`;
+  requireText(advice, "monthId", label);
+  if (!monthIds.has(advice.monthId)) fail(`${label} links to missing month`);
+  requireText(advice, "priority", label);
+  requireText(advice, "firstStep", label);
+  requireText(advice, "callHelp", label);
+  requireArray(advice, "situationIds", 1, label);
+  for (const situationId of advice.situationIds || []) {
+    if (!situationIds.has(situationId)) fail(`${label} links to missing situation: ${situationId}`);
+  }
+}
+
+for (const advice of beginner.situationAdvice) {
+  const label = `beginner situation ${advice.situationId}`;
+  requireText(advice, "situationId", label);
+  if (!situationIds.has(advice.situationId)) fail(`${label} links to missing situation`);
+  requireText(advice, "when", label);
+  requireText(advice, "firstStep", label);
 }
 
 for (const item of healthItems) {
@@ -198,4 +227,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items, ${talks.length} talks.`);
+console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items, ${talks.length} talks, ${beginner.monthAdvice.length} beginner months.`);
