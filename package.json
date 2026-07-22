@@ -6,7 +6,8 @@
   "scripts": {
     "build": "node build.js",
     "check": "npm run build && node scripts/check-links.js",
-    "check:release": "npm run check"
+    "check:data": "node scripts/check-data.js",
+    "check:release": "npm run check:data && npm run check"
   },
   "license": "UNLICENSED",
   "devDependencies": {}

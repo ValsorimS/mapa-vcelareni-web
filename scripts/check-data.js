@@ -1,0 +1,123 @@
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = path.join(__dirname, "..");
+const readJson = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, "data", file), "utf8"));
+
+const areas = readJson("areas.json");
+const seasons = readJson("seasons.json");
+const situations = readJson("situations.json");
+const months = readJson("months.json");
+const healthItems = readJson("health.json");
+const sources = readJson("sources.json");
+
+const errors = [];
+
+function fail(message) {
+  errors.push(message);
+}
+
+function requireText(item, field, label) {
+  if (typeof item[field] !== "string" || item[field].trim().length < 3) {
+    fail(`${label} is missing text field "${field}"`);
+  }
+}
+
+function requireArray(item, field, min, label) {
+  if (!Array.isArray(item[field]) || item[field].length < min) {
+    fail(`${label} needs at least ${min} items in "${field}"`);
+  }
+}
+
+function requireUnique(items, field, label) {
+  const seen = new Set();
+  for (const item of items) {
+    if (seen.has(item[field])) fail(`${label} has duplicate ${field}: ${item[field]}`);
+    seen.add(item[field]);
+  }
+}
+
+requireUnique(areas, "id", "areas");
+
+const topics = [];
+for (const area of areas) {
+  const label = `area ${area.id}`;
+  requireText(area, "id", label);
+  requireText(area, "title", label);
+  requireText(area, "summary", label);
+  requireText(area, "why", label);
+  requireArray(area, "topics", 6, label);
+  for (const topic of area.topics || []) {
+    topics.push({ ...topic, areaId: area.id });
+    requireText(topic, "id", `${label} topic`);
+    requireText(topic, "title", `${label} topic ${topic.id}`);
+    requireText(topic, "summary", `${label} topic ${topic.id}`);
+  }
+}
+
+requireUnique(topics, "id", "topics");
+const topicIds = new Set(topics.map((topic) => topic.id));
+
+function requireTopicLinks(ids, label) {
+  requireArray({ topics: ids }, "topics", 1, label);
+  for (const id of ids || []) {
+    if (!topicIds.has(id)) fail(`${label} links to missing topic: ${id}`);
+  }
+}
+
+if (topics.length < 60) fail(`expected at least 60 topics, got ${topics.length}`);
+if (months.length !== 12) fail(`expected 12 months, got ${months.length}`);
+if (healthItems.length < 6) fail(`expected at least 6 health items, got ${healthItems.length}`);
+
+for (const season of seasons) {
+  const label = `season ${season.id}`;
+  requireText(season, "title", label);
+  requireText(season, "summary", label);
+  requireArray(season, "checklist", 3, label);
+  requireArray(season, "risks", 2, label);
+  requireTopicLinks(season.topics, label);
+}
+
+for (const month of months) {
+  const label = `month ${month.id}`;
+  requireText(month, "title", label);
+  requireText(month, "summary", label);
+  requireArray(month, "checklist", 3, label);
+  requireArray(month, "dont", 2, label);
+  requireArray(month, "risks", 2, label);
+  requireTopicLinks(month.topics, label);
+}
+
+for (const situation of situations) {
+  const label = `situation ${situation.id}`;
+  requireText(situation, "title", label);
+  requireText(situation, "summary", label);
+  requireArray(situation, "steps", 3, label);
+  requireArray(situation, "ask", 2, label);
+  requireText(situation, "warning", label);
+  requireTopicLinks(situation.topics, label);
+}
+
+for (const item of healthItems) {
+  const label = `health ${item.id}`;
+  requireText(item, "title", label);
+  requireText(item, "summary", label);
+  requireArray(item, "signals", 3, label);
+  requireArray(item, "do", 3, label);
+  requireText(item, "call", label);
+  requireTopicLinks(item.topics, label);
+}
+
+for (const source of sources) {
+  requireText(source, "title", "source");
+  requireText(source, "url", `source ${source.title}`);
+  requireText(source, "note", `source ${source.title}`);
+}
+
+if (errors.length) {
+  console.error(`Data check failed: ${errors.length} issue(s)`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exit(1);
+}
+
+console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items.`);

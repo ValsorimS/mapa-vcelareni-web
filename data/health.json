@@ -1,0 +1,56 @@
+[
+  {
+    "id": "varroaza",
+    "title": "Varroáza",
+    "summary": "Nejčastější zdravotní tlak ve včelstvech. Vyžaduje monitoring, včasné rozhodnutí a postup podle aktuálních pravidel.",
+    "signals": ["zvýšený spad roztočů", "slábnutí včelstva v podletí", "poškozené nebo neklidné včely", "kolaps přes zdánlivě dobré zásoby"],
+    "do": ["měřit a zapisovat spad", "ověřit metodiku a období měření", "nečekat jen na plošný termín", "konzultovat postup se zkušeným včelařem"],
+    "call": "Když jsou hodnoty vysoké, včelstvo rychle slábne nebo si nejste jistí povoleným postupem.",
+    "topics": ["varroaza-monitoring", "leceni-varroazy", "zimni-generace"]
+  },
+  {
+    "id": "mor-vceliho-plodu",
+    "title": "Mor včelího plodu - podezření",
+    "summary": "Závažné podezření se nesmí řešit potichu přesouváním rámků. Je potřeba dokumentace a oficiální postup.",
+    "signals": ["mezerovitý plod", "propadlá nebo porušená víčka", "neobvyklý zápach", "slábnutí bez jasné příčiny"],
+    "do": ["nepřesouvat plásty mezi včelstvy", "pořídit fotografie a zápis", "kontaktovat zkušeného včelaře a příslušný postup SVS", "řídit se aktuálními pravidly"],
+    "call": "Okamžitě při podezřelém plodu, zápachu nebo nálezu v ochranném pásmu.",
+    "topics": ["mvp-podezreni", "podezreni-na-nemoc", "hygiena-naradi"]
+  },
+  {
+    "id": "loupez",
+    "title": "Loupež",
+    "summary": "Loupež je rychlá a umí zlikvidovat slabé včelstvo. Často vzniká po neopatrném krmení nebo dlouhém otevření úlu.",
+    "signals": ["boj na česně", "neklidný let kolem úlu", "rychlý úbytek zásob", "včely hledající skuliny"],
+    "do": ["zúžit česno", "omezit otevřené krmení", "neotvírat úl déle než nutně", "posílit nebo spojit slabé včelstvo podle situace"],
+    "call": "Když loupež nejde rychle zastavit nebo je napadeno slabé včelstvo.",
+    "topics": ["loupez", "zuzovani-a-cesna", "podleti-zakrmovani"]
+  },
+  {
+    "id": "hlad",
+    "title": "Hlad a nedostatek zásob",
+    "summary": "Hlad může přijít na jaře, po medobraní i v zimě. Je potřeba rozlišit odhad od skutečného nedostatku.",
+    "signals": ["lehké úly", "málo zásobních věnců", "neklid včel", "slabnutí při špatném počasí"],
+    "do": ["ověřit zásoby šetrně", "krmit podle období a síly včelstva", "zapsat dávky", "hlídat riziko loupeže"],
+    "call": "Když včelstvo hladoví za nevhodného počasí nebo si nejste jistí způsobem krmení.",
+    "topics": ["hlad-a-zasoby", "podleti-zakrmovani", "jarni-rozvoj"]
+  },
+  {
+    "id": "bezmatecnost",
+    "title": "Bezmatečnost",
+    "summary": "Nenalezená matka neznamená automaticky bezmatečnost. Rozhoduje plod, vajíčka, matečníky a chování včel.",
+    "signals": ["chybí vajíčka a mladý plod", "neklidné hučení", "nouzové matečníky", "později trubčice"],
+    "do": ["hledat vajíčka a larvy", "vyhodnotit čas od poslední prohlídky", "nepřidávat matku naslepo", "poradit se před spojením nebo nápravou"],
+    "call": "Když nepoznáte rozdíl mezi normální výměnou, nouzovým stavem a trubčicemi.",
+    "topics": ["bezmatecnost", "trubcice", "spojovani-vcelstev"]
+  },
+  {
+    "id": "otrava",
+    "title": "Podezření na otravu",
+    "summary": "Hromadné úhyny a neobvyklé chování včel vyžadují rychlou dokumentaci a opatrné zacházení se vzorky.",
+    "signals": ["hromady mrtvých včel", "lezoucí nebo křečující včely", "náhlý problém u více úlů", "souvislost s postřiky v okolí"],
+    "do": ["fotit a zapisovat čas", "neuklízet nález před dokumentací", "ověřit okolní zásahy", "kontaktovat příslušné autority podle situace"],
+    "call": "Při hromadném úhynu, podezření na postřik nebo problému na více stanovištích.",
+    "topics": ["otravy-vcel", "podezreni-na-nemoc", "evidence-stanoviste"]
+  }
+]
