@@ -256,6 +256,36 @@ a {
   color: var(--muted);
 }
 
+.worksheet-item,
+.role-card {
+  break-inside: avoid;
+}
+
+.write-line {
+  border-bottom: 1px solid var(--ink);
+  min-height: 2.2rem;
+}
+
+.draw-box {
+  border: 1px solid var(--line);
+  min-height: 12rem;
+  background: var(--panel);
+}
+
+.card-grid-print {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.role-card {
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 1rem;
+  min-height: 12rem;
+  background: var(--panel);
+}
+
 @media (max-width: 720px) {
   .nav {
     align-items: flex-start;
@@ -269,6 +299,59 @@ a {
   .split,
   .cards-2 {
     grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+
+  .site-header,
+  .footer,
+  .skip,
+  .print-hide,
+  .hero .actions {
+    display: none;
+  }
+
+  .hero,
+  .section {
+    max-width: none;
+    padding: .35rem 0;
+  }
+
+  .hero h1 {
+    font-size: 24pt;
+  }
+
+  .hero p,
+  .small {
+    color: #000;
+  }
+
+  .card,
+  .metric,
+  .role-card {
+    border-color: #000;
+    box-shadow: none;
+  }
+
+  .muted {
+    background: #fff;
+    border-color: #000;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .card-grid-print {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 

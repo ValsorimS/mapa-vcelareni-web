@@ -138,6 +138,28 @@ for (const talk of talks) {
     requireArray(talk.noTechChecklist, "ifStuck", 3, `${label} noTechChecklist`);
     requireText(talk.noTechChecklist, "closing", `${label} noTechChecklist`);
   }
+  if (!talk.handout) fail(`${label} needs handout`);
+  else {
+    requireText(talk.handout, "title", `${label} handout`);
+    requireText(talk.handout, "coreMessage", `${label} handout`);
+    requireArray(talk.handout, "firstMinute", 2, `${label} handout`);
+    requireArray(talk.handout, "pocketOutline", 4, `${label} handout`);
+    requireArray(talk.handout, "questions", 3, `${label} handout`);
+    requireArray(talk.handout, "emergency", 3, `${label} handout`);
+    requireText(talk.handout, "closing", `${label} handout`);
+  }
+  if (!talk.worksheet) fail(`${label} needs worksheet`);
+  else {
+    requireText(talk.worksheet, "title", `${label} worksheet`);
+    requireText(talk.worksheet, "intro", `${label} worksheet`);
+    requireArray(talk.worksheet, "quiz", 4, `${label} worksheet`);
+    requireArray(talk.worksheet, "matching", 4, `${label} worksheet`);
+    requireText(talk.worksheet, "drawPrompt", `${label} worksheet`);
+    requireText(talk.worksheet, "safetyRule", `${label} worksheet`);
+    requireText(talk.worksheet, "pledge", `${label} worksheet`);
+  }
+  requireArray(talk, "cards", 6, label);
+  requireArray(talk, "durationPlans", 3, label);
   for (const [index, part] of (talk.outline || []).entries()) {
     requireText(part, "title", `${label} outline ${index}`);
     requireText(part, "minutes", `${label} outline ${index}`);
@@ -149,6 +171,17 @@ for (const talk of talks) {
     requireText(section, "focus", `${label} age section ${index}`);
     requireArray(section, "keep", 2, `${label} age section ${index}`);
     requireArray(section, "avoid", 2, `${label} age section ${index}`);
+  }
+  for (const [index, card] of (talk.cards || []).entries()) {
+    requireText(card, "title", `${label} card ${index}`);
+    requireText(card, "role", `${label} card ${index}`);
+    requireText(card, "prompt", `${label} card ${index}`);
+  }
+  for (const [index, plan] of (talk.durationPlans || []).entries()) {
+    requireText(plan, "label", `${label} duration plan ${index}`);
+    requireText(plan, "useWhen", `${label} duration plan ${index}`);
+    requireArray(plan, "flow", 3, `${label} duration plan ${index}`);
+    requireArray(plan, "mustSay", 2, `${label} duration plan ${index}`);
   }
 }
 

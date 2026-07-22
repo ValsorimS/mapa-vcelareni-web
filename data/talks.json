@@ -163,6 +163,181 @@
       "cteni-plastu",
       "bezpecnost-okoli",
       "motivace-a-realita"
+    ],
+    "durationPlans": [
+      {
+        "label": "15 minut",
+        "useWhen": "málo času, rušno, děti jsou unavené nebo se čeká na další program",
+        "flow": [
+          "1 min: otázka, co mají společného včely, voda a ryby",
+          "4 min: kdo bydlí v úlu a co dělají dělnice",
+          "4 min: květ, pyl, med a proč včely pomáhají krajině",
+          "3 min: bezpečné chování u včel",
+          "3 min: jedna věc, kterou děti mohou udělat pro hmyz u vody"
+        ],
+        "mustSay": [
+          "včela není jen med a žihadlo",
+          "včely potřebují květy, vodu a klidnou krajinu",
+          "když se včela přiblíží, nemávám a pomalu odejdu"
+        ]
+      },
+      {
+        "label": "30 minut",
+        "useWhen": "běžná táborová přednáška bez velké techniky",
+        "flow": [
+          "5 min: háček včely, voda, ryby a krajina",
+          "6 min: role v úlu pomocí kartiček",
+          "6 min: květ, pyl, nektar a návrat do úlu",
+          "5 min: med, vosk, plást nebo ukázka rámku",
+          "4 min: bezpečnost u včel",
+          "4 min: rychlý kvíz a závěrečná věta"
+        ],
+        "mustSay": [
+          "dělnice během života mění práci",
+          "med je zásoba včel, ne primárně sladkost pro člověka",
+          "zdravá krajina pomáhá včelám, rybám i lidem"
+        ]
+      },
+      {
+        "label": "45 minut",
+        "useWhen": "děti spolupracují, je prostor na otázky a aktivitu",
+        "flow": [
+          "5 min: úvodní otázky a propojení s rybářským táborem",
+          "8 min: role v úlu a krátká hra s kartičkami",
+          "8 min: cesta včely ke květu a opylování",
+          "7 min: med, vosk, plást a co je v rámku vidět",
+          "6 min: bezpečnost a rozdíl včela / vosa / čmelák v běžné řeči",
+          "6 min: pracovní list nebo mini kvíz",
+          "5 min: otázky a závěr, co udělat pro hmyz u vody"
+        ],
+        "mustSay": [
+          "úl funguje jako tým s mnoha rolemi",
+          "opylování propojuje hmyz, rostliny, zvířata i jídlo lidí",
+          "nejlepší reakce na včelu je klid"
+        ]
+      }
+    ],
+    "handout": {
+      "title": "Tahák pro přednášejícího",
+      "coreMessage": "Včely nejsou jen med a žihadlo. Jsou součástí zdravé krajiny stejně jako voda, rostliny, hmyz a ryby.",
+      "firstMinute": [
+        "Usměj se a začni otázkou, ne výkladem.",
+        "Zeptej se: Kdo dnes viděl včelu, vosu nebo čmeláka?",
+        "Navazující otázka: Co mohou mít společného včely a ryby?"
+      ],
+      "pocketOutline": [
+        "Krajina: včely, voda a ryby potřebují prostředí, které funguje.",
+        "Úl: matka, dělnice a trubci mají rozdílné role.",
+        "Květ: včela hledá nektar a pyl a pomáhá rostlinám.",
+        "Med a vosk: plást je spíž, školka i dům.",
+        "Bezpečnost: nemávám, nekřičím, pomalu odejdu."
+      ],
+      "questions": [
+        "Kdo už někdy viděl včelu pít vodu?",
+        "Která práce v úlu by vás bavila nejvíc?",
+        "Proč by neměl člověk po hmyzu u vody házet věci?",
+        "Co uděláte, když kolem vás začne létat včela?"
+      ],
+      "closing": "Když dnes uvidíte včelu u květu nebo u vody, zkuste ji chvíli pozorovat. Možná právě pracuje na něčem, co pomůže celé krajině.",
+      "emergency": [
+        "Když děti zlobí: přejdi na otázky a kartičky rolí.",
+        "Když není technika: drž se pěti slov krajina, úl, květ, med, klid.",
+        "Když dojde čas: řekni bezpečnostní pravidlo a závěrečnou větu.",
+        "Když přijde těžká otázka: přiznej, že ji ověříš, a vrať se k pozorování přírody."
+      ]
+    },
+    "worksheet": {
+      "title": "Pracovní list pro děti",
+      "intro": "Vyplň podle přednášky. Nejde o známky, jde o pozorování přírody.",
+      "quiz": [
+        {
+          "question": "Co včela nejčastěji hledá na květech?",
+          "answer": "nektar a pyl"
+        },
+        {
+          "question": "Kdo v úlu klade vajíčka?",
+          "answer": "matka"
+        },
+        {
+          "question": "Co je med pro včely?",
+          "answer": "zásoba energie"
+        },
+        {
+          "question": "Co mám dělat, když kolem mě létá včela?",
+          "answer": "zůstat klidný, nemávat a pomalu odejít"
+        },
+        {
+          "question": "Proč jsou včely důležité pro krajinu?",
+          "answer": "pomáhají opylovat rostliny"
+        }
+      ],
+      "matching": [
+        {
+          "left": "matka",
+          "right": "klade vajíčka"
+        },
+        {
+          "left": "dělnice",
+          "right": "uklízí, krmí, staví, hlídá a létá"
+        },
+        {
+          "left": "trubec",
+          "right": "má roli při rozmnožování včel"
+        },
+        {
+          "left": "květ",
+          "right": "dává včele nektar a pyl"
+        },
+        {
+          "left": "plást",
+          "right": "je spíž, školka i dům"
+        }
+      ],
+      "drawPrompt": "Nakresli jednoduchou cestu včely: úl -> květ -> úl.",
+      "safetyRule": "Doplň pravidlo: Když kolem mě létá včela, nemávám, nekřičím a pomalu ________.",
+      "pledge": "Jedna věc, kterou udělám pro hmyz u vody nebo doma:"
+    },
+    "cards": [
+      {
+        "title": "Matka",
+        "role": "Klade vajíčka a drží vůni včelstva.",
+        "prompt": "Postav se doprostřed úlu. Ostatní se starají, aby úl fungoval."
+      },
+      {
+        "title": "Krmička",
+        "role": "Krmí larvy a stará se o mladé včely.",
+        "prompt": "Najdi larvu a dones jí potravu."
+      },
+      {
+        "title": "Stavitelka",
+        "role": "Vyrábí vosk a staví plást.",
+        "prompt": "Ukaž rukama šestiúhelník plástu."
+      },
+      {
+        "title": "Strážkyně",
+        "role": "Hlídá česno a poznává, kdo do úlu patří.",
+        "prompt": "Postav se ke vchodu a rozhoduj, kdo může dál."
+      },
+      {
+        "title": "Létavka",
+        "role": "Létá ven pro nektar, pyl, vodu a pryskyřici.",
+        "prompt": "Najdi květ a vrať se do úlu se zprávou."
+      },
+      {
+        "title": "Trubec",
+        "role": "Má roli při rozmnožování včel.",
+        "prompt": "Vysvětli, že každá role v přírodě má svůj význam."
+      },
+      {
+        "title": "Květ",
+        "role": "Nabízí nektar a pyl, potřebuje opylení.",
+        "prompt": "Čekej na včelu a předej jí pyl."
+      },
+      {
+        "title": "Rybník a krajina",
+        "role": "Připomíná, že včely i ryby potřebují zdravé okolí.",
+        "prompt": "Spoj včelu, květ, vodu a rybu do jedné věty."
+      }
     ]
   }
 ]

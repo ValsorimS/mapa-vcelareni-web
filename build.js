@@ -181,6 +181,10 @@ function linkedSources(ids = []) {
     .join("");
 }
 
+function printButton() {
+  return `<p class="print-hide"><button class="button" type="button" onclick="window.print()">Tisknout</button></p>`;
+}
+
 function renderHome() {
   write("index.html", page({
     title: SITE.title,
@@ -473,11 +477,17 @@ function renderTalks() {
   }));
 
   for (const talk of talks) {
+    const talkBase = `/prednasky/${talk.id}/`;
     write(`prednasky/${talk.id}/index.html`, page({
       title: talk.title,
       url: `/prednasky/${talk.id}/`,
       description: talk.summary,
-      content: `${hero(talk.title, talk.summary, [{ href: "/prednasky/", label: "Všechny přednášky" }])}
+      content: `${hero(talk.title, talk.summary, [
+        { href: `${talkBase}tahak/`, label: "Tiskový tahák" },
+        { href: `${talkBase}pracovni-list/`, label: "Pracovní list" },
+        { href: `${talkBase}karticky/`, label: "Kartičky" },
+        { href: `${talkBase}varianty/`, label: "15/30/45 min" }
+      ])}
       <section class="section split">
         <article>
           <h2>Pro koho</h2>
@@ -516,6 +526,13 @@ function renderTalks() {
           ${list(talk.props)}
         </article>
         <article>
+          <h2>Materiály</h2>
+          <div class="pill-list">
+            <a class="pill" href="/prednasky/${talk.id}/tahak/">Tiskový tahák</a>
+            <a class="pill" href="/prednasky/${talk.id}/pracovni-list/">Pracovní list</a>
+            <a class="pill" href="/prednasky/${talk.id}/karticky/">Kartičky</a>
+            <a class="pill" href="/prednasky/${talk.id}/varianty/">Varianty délky</a>
+          </div>
           <h2>Navázaná témata</h2>
           <div class="pill-list">${linkedTopics(talk.relatedTopics)}</div>
         </article>
@@ -536,6 +553,89 @@ function renderTalks() {
             <p>${esc(talk.noTechChecklist.closing)}</p>
           </article>
         </div>
+      </section>`
+    }));
+
+    write(`prednasky/${talk.id}/tahak/index.html`, page({
+      title: `${talk.title} - tahák`,
+      url: `/prednasky/${talk.id}/tahak/`,
+      description: `Tiskový tahák pro přednášku ${talk.title}.`,
+      content: `${hero(talk.handout.title, talk.handout.coreMessage, [{ href: talkBase, label: "Zpět na přednášku" }])}
+      <section class="section narrow print-sheet">
+        ${printButton()}
+        <h2>První minuta</h2>
+        ${list(talk.handout.firstMinute)}
+        <h2>Osnova do kapsy</h2>
+        ${list(talk.handout.pocketOutline)}
+        <h2>Otázky na děti</h2>
+        ${list(talk.handout.questions)}
+        <h2>Když se něco pokazí</h2>
+        ${list(talk.handout.emergency)}
+        <h2>Poslední věta</h2>
+        <p>${esc(talk.handout.closing)}</p>
+      </section>`
+    }));
+
+    write(`prednasky/${talk.id}/pracovni-list/index.html`, page({
+      title: `${talk.title} - pracovní list`,
+      url: `/prednasky/${talk.id}/pracovni-list/`,
+      description: `Pracovní list a mini kvíz pro přednášku ${talk.title}.`,
+      content: `${hero(talk.worksheet.title, talk.worksheet.intro, [{ href: talkBase, label: "Zpět na přednášku" }])}
+      <section class="section narrow print-sheet worksheet">
+        ${printButton()}
+        <h2>Mini kvíz</h2>
+        ${talk.worksheet.quiz.map((item, index) => `<article class="worksheet-item">
+          <p><strong>${index + 1}. ${esc(item.question)}</strong></p>
+          <p class="write-line"></p>
+        </article>`).join("")}
+        <h2>Spoj dvojice</h2>
+        <div class="split">
+          <article>${list(talk.worksheet.matching.map((item) => item.left))}</article>
+          <article>${list(talk.worksheet.matching.map((item) => item.right))}</article>
+        </div>
+        <h2>Kreslení</h2>
+        <p>${esc(talk.worksheet.drawPrompt)}</p>
+        <div class="draw-box"></div>
+        <h2>Bezpečnost</h2>
+        <p>${esc(talk.worksheet.safetyRule)}</p>
+        <p class="write-line"></p>
+        <h2>Můj slib pro přírodu</h2>
+        <p>${esc(talk.worksheet.pledge)}</p>
+        <p class="write-line"></p>
+      </section>`
+    }));
+
+    write(`prednasky/${talk.id}/karticky/index.html`, page({
+      title: `${talk.title} - kartičky`,
+      url: `/prednasky/${talk.id}/karticky/`,
+      description: `Tisknutelné kartičky rolí pro přednášku ${talk.title}.`,
+      content: `${hero("Kartičky pro aktivitu", "Vytisknout, rozstříhat a rozdat dětem při aktivitě bez techniky.", [{ href: talkBase, label: "Zpět na přednášku" }])}
+      <section class="section print-sheet">
+        ${printButton()}
+        <div class="card-grid-print">
+          ${talk.cards.map((card) => `<article class="role-card">
+            <h2>${esc(card.title)}</h2>
+            <p><strong>Role:</strong> ${esc(card.role)}</p>
+            <p><strong>Úkol:</strong> ${esc(card.prompt)}</p>
+          </article>`).join("")}
+        </div>
+      </section>`
+    }));
+
+    write(`prednasky/${talk.id}/varianty/index.html`, page({
+      title: `${talk.title} - varianty délky`,
+      url: `/prednasky/${talk.id}/varianty/`,
+      description: `Varianty přednášky ${talk.title} pro 15, 30 a 45 minut.`,
+      content: `${hero("Varianty 15 / 30 / 45 minut", "Když se změní čas, publikum nebo energie dětí, držte se jedné z připravených linek.", [{ href: talkBase, label: "Zpět na přednášku" }])}
+      <section class="section">
+        ${cardGrid(talk.durationPlans.map((plan) => `<article class="card">
+          <p class="meta">${esc(plan.label)}</p>
+          <h2>${esc(plan.useWhen)}</h2>
+          <h3>Průběh</h3>
+          ${list(plan.flow)}
+          <h3>Musí zaznít</h3>
+          ${list(plan.mustSay)}
+        </article>`))}
       </section>`
     }));
   }
@@ -644,7 +744,7 @@ function renderStaticAssets() {
     ...months.map((month) => ({ type: "month", title: month.title, text: `${month.summary} ${month.risks.join(" ")} ${month.checklist.join(" ")}`, url: publicPath(`/kalendar/${month.id}/`) })),
     ...situations.map((situation) => ({ type: "situation", title: situation.title, text: `${situation.summary} ${situation.warning} ${situation.steps.join(" ")}`, url: publicPath(`/situace/${situation.id}/`) })),
     ...healthItems.map((item) => ({ type: "health", title: item.title, text: `${item.summary} ${item.signals.join(" ")} ${item.do.join(" ")}`, url: publicPath(`/zdravi/${item.id}/`) })),
-    ...talks.map((talk) => ({ type: "talk", title: talk.title, text: `${talk.summary} ${talk.audience} ${talk.goal} ${talk.outline.map((part) => `${part.title} ${part.points.join(" ")}`).join(" ")}`, url: publicPath(`/prednasky/${talk.id}/`) })),
+    ...talks.map((talk) => ({ type: "talk", title: talk.title, text: `${talk.summary} ${talk.audience} ${talk.goal} ${talk.outline.map((part) => `${part.title} ${part.points.join(" ")}`).join(" ")} ${talk.handout?.coreMessage || ""} ${talk.worksheet?.title || ""}`, url: publicPath(`/prednasky/${talk.id}/`) })),
     ...areas.map((area) => ({ type: "area", title: area.title, text: `${area.summary} ${area.why}`, url: publicPath(`/oblasti/${area.id}/`) }))
   ];
 
@@ -728,6 +828,7 @@ function renderSitemap() {
     ...healthItems.map((item) => `/zdravi/${item.id}/`),
     "/prednasky/",
     ...talks.map((talk) => `/prednasky/${talk.id}/`),
+    ...talks.flatMap((talk) => [`/prednasky/${talk.id}/tahak/`, `/prednasky/${talk.id}/pracovni-list/`, `/prednasky/${talk.id}/karticky/`, `/prednasky/${talk.id}/varianty/`]),
     "/hledat/",
     "/audit/",
     "/zdroje/",
