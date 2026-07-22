@@ -2,7 +2,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Motivace a realita včelaření",
-    "text": "Včelaření je péče o živý organismus, ne jen cesta k vlastnímu medu. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Začínáme včelařit",
+    "text": "Včelaření je péče o živý organismus, ne jen cesta k vlastnímu medu. Začátečník koupí včely dřív, než ví, kam je umístí, kdo mu pomůže a kolik práce přijde v podletí. Začínáme včelařit",
     "url": "/mapa-vcelareni-web/tema/motivace-a-realita/"
   },
   {
@@ -14,7 +14,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Stanoviště",
-    "text": "Stanoviště musí sedět včelám, včelaři i okolí. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Začínáme včelařit",
+    "text": "Stanoviště musí sedět včelám, včelaři i okolí. Úly se postaví tam, kde se dobře vyjímají na zahradě, ale let včel míří přes sousedy nebo frekventované místo. Začínáme včelařit",
     "url": "/mapa-vcelareni-web/tema/stanoviste/"
   },
   {
@@ -32,7 +32,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Včelařský deník",
-    "text": "Záznamy z úlu jsou základ dobrého rozhodování. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Začínáme včelařit",
+    "text": "Záznamy z úlu jsou základ dobrého rozhodování. Zapsat jen „vše OK“ bez údajů, podle kterých půjde za dva týdny poznat změnu. Začínáme včelařit",
     "url": "/mapa-vcelareni-web/tema/vcelarsky-denik/"
   },
   {
@@ -62,7 +62,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Čtení plástu",
-    "text": "Plást ukazuje stav včelstva: plod, zásoby, pyl, volné buňky i možné potíže. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Biologie včely a včelstva",
+    "text": "Plást ukazuje stav včelstva: plod, zásoby, pyl, volné buňky i možné potíže. Hledat za každou cenu matku a přehlédnout vajíčka, zásoby, mezerovitost plodu nebo nedostatek prostoru. Biologie včely a včelstva",
     "url": "/mapa-vcelareni-web/tema/cteni-plastu/"
   },
   {
@@ -98,7 +98,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Volba úlu a rámkové míry",
-    "text": "Úl by měl odpovídat způsobu práce, síle včelaře a dostupnosti místních zkušeností. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Úly, rámky a vybavení",
+    "text": "Úl by měl odpovídat způsobu práce, síle včelaře a dostupnosti místních zkušeností. Nakoupit kompletní sestavu podle reklamy bez ohledu na rámkovou míru v okolí a vlastní možnosti manipulace. Úly, rámky a vybavení",
     "url": "/mapa-vcelareni-web/tema/volba-ulu/"
   },
   {
@@ -146,7 +146,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Jarní rozvoj",
-    "text": "Na jaře se sleduje síla včelstva, zásoby, prostor a zdravotní stav po zimě. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Práce během roku",
+    "text": "Na jaře se sleduje síla včelstva, zásoby, prostor a zdravotní stav po zimě. Rozebrat včelstvo příliš brzy nebo přidat velký studený prostor jen podle kalendáře. Práce během roku",
     "url": "/mapa-vcelareni-web/tema/jarni-rozvoj/"
   },
   {
@@ -170,13 +170,13 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Medobraní a hygiena",
-    "text": "Medobraní má být šetrné ke včelám, čisté pro med a promyšlené kvůli zásobám. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Práce během roku",
+    "text": "Medobraní má být šetrné ke včelám, čisté pro med a promyšlené kvůli zásobám. Vzít med podle očekávání výnosu a nechat včelstvo bez zásob nebo vyvolat loupež otevřenou prací. Práce během roku",
     "url": "/mapa-vcelareni-web/tema/medobrani-hygiena/"
   },
   {
     "type": "topic",
     "title": "Podletí a zakrmování",
-    "text": "Po snůšce se rozhoduje o síle zimní generace, zásobách a zdravotním tlaku. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Práce během roku",
+    "text": "Po snůšce se rozhoduje o síle zimní generace, zásobách a zdravotním tlaku. Nechat rozhodnutí o zásobách a roztoči na podzim, kdy už zimní generace mohla vznikat pod tlakem. Práce během roku",
     "url": "/mapa-vcelareni-web/tema/podleti-zakrmovani/"
   },
   {
@@ -194,7 +194,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Rojová nálada",
-    "text": "Rojová nálada se poznává podle síly včelstva, prostoru, matečníků a chování včel. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Rojení, matky a rozmnožování",
+    "text": "Rojová nálada se poznává podle síly včelstva, prostoru, matečníků a chování včel. Opakovaně trhat matečníky bez práce s prostorem, oddělkem nebo celkovou strategií včelstva. Rojení, matky a rozmnožování",
     "url": "/mapa-vcelareni-web/tema/rojova-nalada/"
   },
   {
@@ -206,7 +206,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Oddělek",
-    "text": "Oddělek je cesta k rozšíření chovu, záloze i zvládnutí rojové nálady. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Rojení, matky a rozmnožování",
+    "text": "Oddělek je cesta k rozšíření chovu, záloze i zvládnutí rojové nálady. Udělat příliš slabý oddělek bez zásob a potom ho často rozebírat ze zvědavosti. Rojení, matky a rozmnožování",
     "url": "/mapa-vcelareni-web/tema/oddelek/"
   },
   {
@@ -242,19 +242,19 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Varroáza a monitoring",
-    "text": "Varroáza se neřídí pocitem. Potřebuje sledování, záznam a včasné rozhodnutí. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Zdraví včel a nemoci",
+    "text": "Varroáza se neřídí pocitem. Potřebuje sledování, záznam a včasné rozhodnutí. Podívat se na podložku jednou bez záznamu a udělat závěr podle pocitu nebo podle sousedova včelstva. Zdraví včel a nemoci",
     "url": "/mapa-vcelareni-web/tema/varroaza-monitoring/"
   },
   {
     "type": "topic",
     "title": "Ošetření proti varroáze",
-    "text": "Ošetření musí odpovídat období, nákazové situaci a aktuálním pravidlům. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Zdraví včel a nemoci",
+    "text": "Ošetření musí odpovídat období, nákazové situaci a aktuálním pravidlům. Použít starý postup z minulých let bez ověření aktuálních pravidel nebo bez vazby na stav konkrétního včelstva. Zdraví včel a nemoci",
     "url": "/mapa-vcelareni-web/tema/leceni-varroazy/"
   },
   {
     "type": "topic",
     "title": "Mor včelího plodu - podezření",
-    "text": "Podezření na mor plodu vyžaduje opatrnost, dokumentaci a oficiální postup. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Zdraví včel a nemoci",
+    "text": "Podezření na mor plodu vyžaduje opatrnost, dokumentaci a oficiální postup. Při podezřelém plodu přehazovat rámky do jiných úlů nebo problém nejdřív zkoušet vyřešit potichu. Zdraví včel a nemoci",
     "url": "/mapa-vcelareni-web/tema/mvp-podezreni/"
   },
   {
@@ -272,7 +272,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Hlad a zásoby",
-    "text": "Nedostatek zásob může včelstvo zabít i mimo zimu. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Zdraví včel a nemoci",
+    "text": "Nedostatek zásob může včelstvo zabít i mimo zimu. Spoléhat na odhad zvenku a otevřeným krmením slabého včelstva spustit loupež. Zdraví včel a nemoci",
     "url": "/mapa-vcelareni-web/tema/hlad-a-zasoby/"
   },
   {
@@ -284,7 +284,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Podezření na nemoc",
-    "text": "Neobvyklý plod, zápach, slábnutí nebo úhyny je potřeba řešit opatrně a včas. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Zdraví včel a nemoci",
+    "text": "Neobvyklý plod, zápach, slábnutí nebo úhyny je potřeba řešit opatrně a včas. Zaměnit první dojem za diagnózu a začít přesouvat plásty nebo včely bez konzultace. Zdraví včel a nemoci",
     "url": "/mapa-vcelareni-web/tema/podezreni-na-nemoc/"
   },
   {
@@ -320,7 +320,7 @@ window.SEARCH_DATA = [
   {
     "type": "topic",
     "title": "Evidence stanoviště a povinnosti",
-    "text": "Chov včel má evidenční a veterinární souvislosti, které se vyplatí řešit hned na začátku. Začátečník řeší jednotlivý příznak bez kontextu sezóny, síly včelstva a předchozích zásahů. Produkty, evidence a legislativa",
+    "text": "Chov včel má evidenční a veterinární souvislosti, které se vyplatí řešit hned na začátku. Řešit evidenci až ve chvíli prodeje medu, přesunu včel nebo podezření na nákazu. Produkty, evidence a legislativa",
     "url": "/mapa-vcelareni-web/tema/evidence-stanoviste/"
   },
   {

@@ -17,6 +17,7 @@ const situations = readJson("situations.json");
 const sources = readJson("sources.json");
 const months = readJson("months.json");
 const healthItems = readJson("health.json");
+const sourceById = new Map(sources.map((source) => [source.id, source]));
 
 function normalizeTopic(topic, area) {
   return {
@@ -170,6 +171,14 @@ function linkedTopics(ids) {
     .join("");
 }
 
+function linkedSources(ids = []) {
+  return ids
+    .map((id) => sourceById.get(id))
+    .filter(Boolean)
+    .map((source) => `<a class="pill" href="${esc(source.url)}">${esc(source.title)}</a>`)
+    .join("");
+}
+
 function renderHome() {
   write("index.html", page({
     title: SITE.title,
@@ -254,6 +263,10 @@ function renderTopics() {
         <article class="card"><h2>Častá chyba</h2><p>${esc(topic.mistake)}</p></article>
         <article class="card"><h2>Co přijde dál</h2><p>${esc(topic.next)}</p></article>
       </section>`
+      + (topic.sourceRefs?.length ? `<section class="section">
+        <h2>Ověřit ve zdrojích</h2>
+        <div class="pill-list">${linkedSources(topic.sourceRefs)}</div>
+      </section>` : "")
     }));
   }
 }
@@ -634,7 +647,7 @@ function mirrorDocs() {
   fs.rmSync(docs, { recursive: true, force: true });
   fs.mkdirSync(docs, { recursive: true });
   const entries = fs.readdirSync(ROOT, { withFileTypes: true })
-    .filter((entry) => ![".git", "data", "scripts", "node_modules", "docs"].includes(entry.name))
+    .filter((entry) => ![".git", ".github", "data", "scripts", "node_modules", "docs"].includes(entry.name))
     .filter((entry) => !entry.name.endsWith(".json") || entry.name === "manifest.webmanifest");
   for (const entry of entries) {
     const source = path.join(ROOT, entry.name);

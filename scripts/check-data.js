@@ -10,6 +10,7 @@ const situations = readJson("situations.json");
 const months = readJson("months.json");
 const healthItems = readJson("health.json");
 const sources = readJson("sources.json");
+const sourceIds = new Set(sources.map((source) => source.id));
 
 const errors = [];
 
@@ -52,6 +53,12 @@ for (const area of areas) {
     requireText(topic, "id", `${label} topic`);
     requireText(topic, "title", `${label} topic ${topic.id}`);
     requireText(topic, "summary", `${label} topic ${topic.id}`);
+    if (topic.sourceRefs) {
+      requireArray(topic, "sourceRefs", 1, `${label} topic ${topic.id}`);
+      for (const sourceId of topic.sourceRefs) {
+        if (!sourceIds.has(sourceId)) fail(`${label} topic ${topic.id} links to missing source: ${sourceId}`);
+      }
+    }
   }
 }
 
@@ -109,6 +116,7 @@ for (const item of healthItems) {
 }
 
 for (const source of sources) {
+  requireText(source, "id", "source");
   requireText(source, "title", "source");
   requireText(source, "url", `source ${source.title}`);
   requireText(source, "note", `source ${source.title}`);
