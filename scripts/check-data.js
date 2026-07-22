@@ -12,6 +12,8 @@ const healthItems = readJson("health.json");
 const sources = readJson("sources.json");
 const talks = readJson("talks.json");
 const beginner = readJson("beginner.json");
+const review = readJson("review.json");
+const coverage = readJson("coverage.json");
 const sourceIds = new Set(sources.map((source) => source.id));
 
 const errors = [];
@@ -73,6 +75,13 @@ function requireTopicLinks(ids, label) {
   requireArray({ topics: ids }, "topics", 1, label);
   for (const id of ids || []) {
     if (!topicIds.has(id)) fail(`${label} links to missing topic: ${id}`);
+  }
+}
+
+function requireInternalLinks(links, label) {
+  requireArray({ links }, "links", 1, label);
+  for (const href of links || []) {
+    if (typeof href !== "string" || !href.startsWith("/")) fail(`${label} has non-internal link: ${href}`);
   }
 }
 
@@ -214,6 +223,33 @@ for (const talk of talks) {
   }
 }
 
+requireText(review, "title", "review");
+requireText(review, "summary", "review");
+requireArray(review, "items", 1, "review");
+for (const [index, item] of review.items.entries()) {
+  const label = `review item ${index}`;
+  requireText(item, "area", label);
+  requireText(item, "risk", label);
+  requireText(item, "check", label);
+  requireText(item, "priority", label);
+  requireInternalLinks(item.links, label);
+}
+
+requireText(coverage, "title", "coverage");
+requireText(coverage, "summary", "coverage");
+requireArray(coverage, "statuses", 4, "coverage");
+requireArray(coverage, "modules", 4, "coverage");
+const coverageStatuses = new Set(coverage.statuses);
+for (const module of coverage.modules) {
+  const label = `coverage ${module.id}`;
+  requireText(module, "id", label);
+  requireText(module, "title", label);
+  requireText(module, "status", label);
+  requireText(module, "note", label);
+  if (!coverageStatuses.has(module.status)) fail(`${label} uses unknown status: ${module.status}`);
+  requireTopicLinks(module.topicIds, label);
+}
+
 for (const source of sources) {
   requireText(source, "id", "source");
   requireText(source, "title", "source");
@@ -227,4 +263,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items, ${talks.length} talks, ${beginner.monthAdvice.length} beginner months.`);
+console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items, ${talks.length} talks, ${beginner.monthAdvice.length} beginner months, ${review.items.length} review items, ${coverage.modules.length} coverage modules.`);

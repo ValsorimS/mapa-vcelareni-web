@@ -69,12 +69,56 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
+  align-items: center;
 }
 
-.nav-links a {
+.nav-links a,
+.nav-more summary {
   text-decoration: none;
   color: var(--ink);
   font-size: .95rem;
+}
+
+.nav-more {
+  position: relative;
+}
+
+.nav-more summary {
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.nav-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-more summary::after {
+  content: " +";
+  color: var(--accent-dark);
+}
+
+.nav-more[open] summary::after {
+  content: " -";
+}
+
+.nav-more div {
+  position: absolute;
+  right: 0;
+  top: 1.8rem;
+  z-index: 20;
+  min-width: 11rem;
+  display: grid;
+  gap: .5rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: .75rem;
+  box-shadow: 0 12px 28px rgba(31, 41, 51, .14);
+}
+
+.nav-more div a {
+  display: block;
 }
 
 .hero {
@@ -163,6 +207,21 @@ a {
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 1rem;
+}
+
+.is-current {
+  border-color: var(--accent-dark);
+  box-shadow: inset 0 0 0 2px rgba(242, 183, 5, .45);
+}
+
+.is-current::before {
+  content: "Aktuální měsíc";
+  display: inline-block;
+  margin-bottom: .5rem;
+  color: var(--accent-dark);
+  font-size: .78rem;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 
 .card h2,
@@ -290,6 +349,21 @@ a {
   .nav {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .nav-links {
+    width: 100%;
+  }
+
+  .nav-more {
+    position: static;
+  }
+
+  .nav-more div {
+    position: static;
+    width: 100%;
+    box-shadow: none;
+    margin-top: .5rem;
   }
 
   .hero {

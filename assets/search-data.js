@@ -660,6 +660,18 @@ window.SEARCH_DATA = [
     "url": "/mapa-vcelareni-web/prednasky/vcely-rybarsky-tabor-10-let/"
   },
   {
+    "type": "review",
+    "title": "Co ověřit s člověkem",
+    "text": "Kontrolní seznam věcí, které má projít zkušený včelař, lektor nebo člověk odpovědný za aktuální pravidla. Zdraví včel Zdravotní text může být příliš obecný nebo neaktuální. Ověřit formulace u varroázy, podezření na mor včelího plodu, otrav a doporučení kdy kontaktovat SVS. vysoká Legislativa a evidence Povinnosti se mohou měnit a začátečník nesmí spoléhat na starý text. Ověřit odkazy a formulace u evidence stanoviště, prodeje ze dvora a veterinárních souvislostí. vysoká Začátečnický režim Měsíční doporučení mohou být mimo místní podmínky, počasí nebo sílu včelstva. Projít 12 měsíčních stránek a ověřit, jestli první bezpečný krok není příliš odvážný. střední Přednáška pro děti Aktivity mohou být moc dlouhé, příliš školní nebo nevhodné pro konkrétní tábor. Vyzkoušet nahlas 15min variantu, vytisknout tahák, pracovní list a kartičky. střední Osnova PSNV I-IV Naše mapa může mít dobré praktické členění, ale chybět proti systematické výuce. Porovnat coverage audit s reálnou osnovou a označit chybějící nebo slabá témata. střední",
+    "url": "/mapa-vcelareni-web/overit/"
+  },
+  {
+    "type": "coverage",
+    "title": "Pokrytí osnovy PSNV I-IV",
+    "text": "Pracovní audit, jak současná mapa pokrývá hlavní okruhy včelařského vzdělávání. Nejde o opis učebnic, ale o kontrolní vrstvu. PSNV I - vstup do včelaření částečně Začátek, stanoviště, vybavení a první rok jsou pokryté prakticky. Potřebují porovnání s reálnou osnovou a doplnění místních povinností. PSNV II - biologie a práce během roku částečně Biologie včelstva, čtení plástu a sezónní práce existují. Slabší je zatím hloubka plodového tělesa, vývoje včely a práce s prostorem. PSNV III - rojení, matky a rozšiřování chovu částečně Rojová nálada, matečníky, oddělek a bezmatečnost jsou v mapě. Chov matek a selekce zatím potřebují dopracovat do větší hloubky. PSNV IV - zdraví, produkty a odpovědnost ověřit Zdraví, varroáza, hygiena, med a evidence jsou zastoupené. Všechny zdravotní a legislativní formulace mají projít odbornou kontrolou.",
+    "url": "/mapa-vcelareni-web/pokryti/"
+  },
+  {
     "type": "area",
     "title": "Začínáme včelařit",
     "text": "První rozhodnutí: proč včelařit, kde mít stanoviště, jak najít mentora a co neuspěchat. Dobře připravený začátek ušetří peníze, nervy i zbytečné ztráty včelstev.",

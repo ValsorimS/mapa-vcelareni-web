@@ -23,15 +23,22 @@
     <nav class="nav" aria-label="Hlavní navigace">
       <a class="brand" href="/mapa-vcelareni-web/">Mapa včelaření</a>
       <div class="nav-links">
-        <a href="/mapa-vcelareni-web/oblasti/">Oblasti</a>
-        <a href="/mapa-vcelareni-web/sezony/">Sezóny</a>
-        <a href="/mapa-vcelareni-web/kalendar/">Kalendář</a>
         <a href="/mapa-vcelareni-web/zacatecnik/">Začátečník</a>
+        <a href="/mapa-vcelareni-web/kalendar/">Kalendář</a>
         <a href="/mapa-vcelareni-web/situace/">Situace</a>
-        <a href="/mapa-vcelareni-web/zdravi/">Zdraví</a>
-        <a href="/mapa-vcelareni-web/prednasky/">Přednášky</a>
         <a href="/mapa-vcelareni-web/hledat/">Hledat</a>
-        <a href="/mapa-vcelareni-web/audit/">Audit</a>
+        <details class="nav-more">
+          <summary>Více</summary>
+          <div>
+            <a href="/mapa-vcelareni-web/oblasti/">Oblasti</a>
+            <a href="/mapa-vcelareni-web/sezony/">Sezóny</a>
+            <a href="/mapa-vcelareni-web/zdravi/">Zdraví</a>
+            <a href="/mapa-vcelareni-web/prednasky/">Přednášky</a>
+            <a href="/mapa-vcelareni-web/overit/">Ověřit</a>
+            <a href="/mapa-vcelareni-web/pokryti/">Pokrytí</a>
+            <a href="/mapa-vcelareni-web/audit/">Audit</a>
+          </div>
+        </details>
       </div>
     </nav>
   </header>
@@ -89,62 +96,62 @@
     </section>
     <section class="section" id="mesice">
       <h2>Podle měsíce</h2>
-      <div class="grid"><article class="card">
+      <div class="grid"><article class="card" data-month-id="leden">
           <p class="meta">Leden</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/leden/">Klid včelstev a příprava sezony.</a></h3>
           <p>Zvenku zkontrolovat česna, poškození úlů a zapsat, co je potřeba připravit.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když máte podezření na hlad, poškozený úl nebo silné rušení včelstva.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="unor">
           <p class="meta">Únor</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/unor/">Sledovat prolet a neuspěchat zásahy.</a></h3>
           <p>Při teplejším dnu jen pozorovat let a případně šetrně ověřit zásoby.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když je úl podezřele lehký, včely nevyletují jako ostatní nebo jsou vidět známky poškození.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="brezen">
           <p class="meta">Březen</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/brezen/">První opatrné čtení stavu po zimě.</a></h3>
           <p>Vhodný teplý den ověřit zásoby, sílu a plod bez dlouhého chlazení.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když nevidíte plod, včelstvo je slabé, nemá zásoby nebo nevíte, jestli zasáhnout.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="duben">
           <p class="meta">Duben</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/duben/">Rozvoj, prostor a pravidelné záznamy.</a></h3>
           <p>Zapsat sílu, zásoby, prostor pro plod a plán další kontroly.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když včelstvo zaostává, nemá zásoby nebo si nejste jistí rozšířením prostoru.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="kveten">
           <p class="meta">Květen</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/kveten/">Prostor, rojová nálada a plán pro oddělek.</a></h3>
           <p>Při kontrole sledovat matečníky, prostor a náladu včelstva.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když najdete matečníky a nevíte, jestli jde o rojení, tichou výměnu nebo nouzový stav.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="cerven">
           <p class="meta">Červen</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/cerven/">Snůška, oddělky a zralost medu.</a></h3>
           <p>Ověřit zralost medu, zásoby a stav oddělků bez zbytečného rušení.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když oddělek slábne, chybí plod, nebo si nejste jistí medobraním.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="cervenec">
           <p class="meta">Červenec</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/cervenec/">Po medobraní začíná příprava zimní generace.</a></h3>
           <p>Zkontrolovat zásoby po medobraní a zahájit monitoring varroázy.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když je vysoký spad, slabé včelstvo, loupež nebo nejistota v krmení.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="srpen">
           <p class="meta">Srpen</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/srpen/">Zásoby, varroáza a ochrana před loupeží.</a></h3>
           <p>Zapsat krmení, sledovat spad a zúžit česna u rizikových včelstev.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když se rozjíždí loupež, včelstvo slábne nebo nevíte, jak postupovat proti varroáze.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="zari">
           <p class="meta">Září</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/zari/">Dotažení zásob a kontrola účinku zdravotních opatření.</a></h3>
           <p>Ověřit zásoby, sílu včelstev a zapsat výsledek monitoringu.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když je včelstvo slabé, zásoby nestačí nebo spad zůstává vysoký.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="rijen">
           <p class="meta">Říjen</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/rijen/">Klid, česna, hygiena a příprava na zimu.</a></h3>
           <p>Zvenku zkontrolovat česna, vlhkost, poškození a uložené dílo.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když je podezření na myši, vlhkost, slabé včelstvo nebo nechráněné dílo.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="listopad">
           <p class="meta">Listopad</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/listopad/">Nechat včely v klidu a ověřit aktuální pravidla.</a></h3>
           <p>Nerušit úl, připravit záznamy a ověřit aktuální veterinární postupy.</p>
           <p class="small"><strong>Kdy volat pomoc:</strong> Když si nejste jistí zdravotním postupem nebo vidíte neobvyklé úhyny.</p>
-        </article><article class="card">
+        </article><article class="card" data-month-id="prosinec">
           <p class="meta">Prosinec</p>
           <h3><a href="/mapa-vcelareni-web/zacatecnik/prosinec/">Vyhodnocení roku a plán další sezony.</a></h3>
           <p>Uzavřít deník, vypsat chyby sezony a připravit nákup nebo opravy vybavení.</p>

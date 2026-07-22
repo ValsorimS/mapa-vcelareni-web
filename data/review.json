@@ -1,0 +1,41 @@
+{
+  "title": "Co ověřit s člověkem",
+  "summary": "Kontrolní seznam věcí, které má projít zkušený včelař, lektor nebo člověk odpovědný za aktuální pravidla.",
+  "items": [
+    {
+      "area": "Zdraví včel",
+      "risk": "Zdravotní text může být příliš obecný nebo neaktuální.",
+      "check": "Ověřit formulace u varroázy, podezření na mor včelího plodu, otrav a doporučení kdy kontaktovat SVS.",
+      "priority": "vysoká",
+      "links": ["/zdravi/", "/tema/varroaza-monitoring/", "/tema/mvp-podezreni/", "/situace/podezreni-na-nemoc/"]
+    },
+    {
+      "area": "Legislativa a evidence",
+      "risk": "Povinnosti se mohou měnit a začátečník nesmí spoléhat na starý text.",
+      "check": "Ověřit odkazy a formulace u evidence stanoviště, prodeje ze dvora a veterinárních souvislostí.",
+      "priority": "vysoká",
+      "links": ["/tema/evidence-stanoviste/", "/tema/prodej-ze-dvora/", "/zdroje/"]
+    },
+    {
+      "area": "Začátečnický režim",
+      "risk": "Měsíční doporučení mohou být mimo místní podmínky, počasí nebo sílu včelstva.",
+      "check": "Projít 12 měsíčních stránek a ověřit, jestli první bezpečný krok není příliš odvážný.",
+      "priority": "střední",
+      "links": ["/zacatecnik/", "/zacatecnik/cervenec/", "/kalendar/"]
+    },
+    {
+      "area": "Přednáška pro děti",
+      "risk": "Aktivity mohou být moc dlouhé, příliš školní nebo nevhodné pro konkrétní tábor.",
+      "check": "Vyzkoušet nahlas 15min variantu, vytisknout tahák, pracovní list a kartičky.",
+      "priority": "střední",
+      "links": ["/prednasky/vcely-rybarsky-tabor-10-let/", "/prednasky/vcely-rybarsky-tabor-10-let/tahak/", "/prednasky/vcely-rybarsky-tabor-10-let/karticky/"]
+    },
+    {
+      "area": "Osnova PSNV I-IV",
+      "risk": "Naše mapa může mít dobré praktické členění, ale chybět proti systematické výuce.",
+      "check": "Porovnat coverage audit s reálnou osnovou a označit chybějící nebo slabá témata.",
+      "priority": "střední",
+      "links": ["/pokryti/", "/oblasti/"]
+    }
+  ]
+}

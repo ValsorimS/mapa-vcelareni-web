@@ -1,0 +1,35 @@
+{
+  "title": "Pokrytí osnovy PSNV I-IV",
+  "summary": "Pracovní audit, jak současná mapa pokrývá hlavní okruhy včelařského vzdělávání. Nejde o opis učebnic, ale o kontrolní vrstvu.",
+  "statuses": ["pokryto", "částečně", "chybí", "ověřit"],
+  "modules": [
+    {
+      "id": "psnv-i",
+      "title": "PSNV I - vstup do včelaření",
+      "status": "částečně",
+      "note": "Začátek, stanoviště, vybavení a první rok jsou pokryté prakticky. Potřebují porovnání s reálnou osnovou a doplnění místních povinností.",
+      "topicIds": ["motivace-a-realita", "mentor-a-mistni-praxe", "stanoviste", "volba-ulu", "prvni-vcelstvo", "vcelarsky-denik", "evidence-stanoviste"]
+    },
+    {
+      "id": "psnv-ii",
+      "title": "PSNV II - biologie a práce během roku",
+      "status": "částečně",
+      "note": "Biologie včelstva, čtení plástu a sezónní práce existují. Slabší je zatím hloubka plodového tělesa, vývoje včely a práce s prostorem.",
+      "topicIds": ["role-ve-vcelstvu", "vyvoj-vcely", "cteni-plastu", "plodove-teleso", "jarni-rozvoj", "rozsireni-prostoru", "nasazeni-medniku"]
+    },
+    {
+      "id": "psnv-iii",
+      "title": "PSNV III - rojení, matky a rozšiřování chovu",
+      "status": "částečně",
+      "note": "Rojová nálada, matečníky, oddělek a bezmatečnost jsou v mapě. Chov matek a selekce zatím potřebují dopracovat do větší hloubky.",
+      "topicIds": ["rojova-nalada", "matecniky", "oddelek", "chov-matek-zaklad", "vymena-matky", "bezmatecnost", "selekce-a-chovny-cil"]
+    },
+    {
+      "id": "psnv-iv",
+      "title": "PSNV IV - zdraví, produkty a odpovědnost",
+      "status": "ověřit",
+      "note": "Zdraví, varroáza, hygiena, med a evidence jsou zastoupené. Všechny zdravotní a legislativní formulace mají projít odbornou kontrolou.",
+      "topicIds": ["varroaza-monitoring", "leceni-varroazy", "mvp-podezreni", "hygiena-naradi", "medobrani-hygiena", "zralost-medu", "prodej-ze-dvora", "evidence-stanoviste"]
+    }
+  ]
+}

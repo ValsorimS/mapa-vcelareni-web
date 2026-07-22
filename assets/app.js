@@ -1,4 +1,13 @@
 (() => {
+  const monthIds = ["leden", "unor", "brezen", "duben", "kveten", "cerven", "cervenec", "srpen", "zari", "rijen", "listopad", "prosinec"];
+  const currentMonthId = monthIds[new Date().getMonth()];
+  document.querySelectorAll(`[data-month-id="${currentMonthId}"]`).forEach((item) => {
+    item.classList.add("is-current");
+    item.setAttribute("aria-current", "date");
+    const meta = item.querySelector(".meta");
+    if (meta && !meta.textContent.includes("teď")) meta.textContent = `${meta.textContent} · teď`;
+  });
+
   const checked = JSON.parse(localStorage.getItem("mapaVcelareniChecked") || "{}");
   document.querySelectorAll("[data-topic-check]").forEach((input) => {
     const id = input.getAttribute("data-topic-check");
@@ -12,7 +21,7 @@
   const searchInput = document.querySelector("#search-input");
   const results = document.querySelector("#search-results");
   let filter = "all";
-  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", beginner: "Začátečník", situation: "Situace", health: "Zdraví", talk: "Přednáška", area: "Oblast" };
+  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", beginner: "Začátečník", situation: "Situace", health: "Zdraví", talk: "Přednáška", review: "Ověřit", coverage: "Pokrytí", area: "Oblast" };
   function renderSearch() {
     if (!searchInput || !results || !window.SEARCH_DATA) return;
     const q = searchInput.value.trim().toLowerCase();
