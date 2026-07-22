@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
+const BASE_PATH = "/mapa-vcelareni-web";
 const htmlFiles = [];
 
 function walk(dir) {
@@ -15,7 +16,10 @@ function walk(dir) {
 
 function targetFor(href) {
   if (!href.startsWith("/") || href.startsWith("//")) return null;
-  const clean = href.split("#")[0].split("?")[0];
+  let clean = href.split("#")[0].split("?")[0];
+  if (clean.startsWith(`${BASE_PATH}/`)) clean = clean.slice(BASE_PATH.length);
+  else if (clean === BASE_PATH) clean = "/";
+  else if (clean !== "/" && !clean.startsWith(`${BASE_PATH}/`)) return null;
   if (!clean || clean === "/") return path.join(ROOT, "index.html");
   if (clean.endsWith("/")) return path.join(ROOT, clean, "index.html");
   return path.join(ROOT, clean);

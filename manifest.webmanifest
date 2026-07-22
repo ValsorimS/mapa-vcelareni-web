@@ -1,8 +1,8 @@
 {
   "name": "Mapa včelaření",
   "short_name": "Včelaření",
-  "start_url": "/",
-  "scope": "/",
+  "start_url": "/mapa-vcelareni-web/",
+  "scope": "/mapa-vcelareni-web/",
   "display": "standalone",
   "background_color": "#fffaf0",
   "theme_color": "#f2b705",

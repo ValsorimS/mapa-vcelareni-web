@@ -6,6 +6,7 @@ const OUT_DIRS = ["oblasti", "tema", "sezony", "kalendar", "situace", "zdravi", 
 const SITE = {
   title: "Mapa včelaření",
   description: "Praktická mapa včelaření: co se naučit, co dělat v sezoně a jak řešit běžné situace v úlu.",
+  basePath: "/mapa-vcelareni-web",
   baseUrl: "https://valsorims.github.io/mapa-vcelareni-web"
 };
 
@@ -67,10 +68,19 @@ function slugLink(pathname) {
   return `/${pathname.replace(/^\/+/, "")}`;
 }
 
+function publicPath(pathname) {
+  const clean = slugLink(pathname);
+  return `${SITE.basePath}${clean === "/" ? "/" : clean}`;
+}
+
+function prefixInternalUrls(html) {
+  return html.replace(/\b(href|src)="\/(?!\/)/g, `$1="${SITE.basePath}/`);
+}
+
 function page({ title, description = SITE.description, url = "/", nav = "", content, extraHead = "" }) {
   const fullTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
   const canonical = `${SITE.baseUrl}${url === "/" ? "/" : url}`;
-  return `<!doctype html>
+  return prefixInternalUrls(`<!doctype html>
 <html lang="cs">
 <head>
   <meta charset="utf-8">
@@ -121,7 +131,7 @@ function page({ title, description = SITE.description, url = "/", nav = "", cont
   </footer>
   <script src="/assets/app.js" defer></script>
 </body>
-</html>`;
+</html>`);
 }
 
 function hero(title, text, actions = []) {
@@ -524,12 +534,12 @@ function renderAbout() {
 
 function renderStaticAssets() {
   const searchItems = [
-    ...topics.map((topic) => ({ type: "topic", title: topic.title, text: `${topic.summary} ${topic.mistake} ${topic.areaTitle}`, url: `/tema/${topic.id}/` })),
-    ...seasons.map((season) => ({ type: "season", title: season.title, text: `${season.months} ${season.summary} ${season.risks.join(" ")}`, url: `/sezony/${season.id}/` })),
-    ...months.map((month) => ({ type: "month", title: month.title, text: `${month.summary} ${month.risks.join(" ")} ${month.checklist.join(" ")}`, url: `/kalendar/${month.id}/` })),
-    ...situations.map((situation) => ({ type: "situation", title: situation.title, text: `${situation.summary} ${situation.warning} ${situation.steps.join(" ")}`, url: `/situace/${situation.id}/` })),
-    ...healthItems.map((item) => ({ type: "health", title: item.title, text: `${item.summary} ${item.signals.join(" ")} ${item.do.join(" ")}`, url: `/zdravi/${item.id}/` })),
-    ...areas.map((area) => ({ type: "area", title: area.title, text: `${area.summary} ${area.why}`, url: `/oblasti/${area.id}/` }))
+    ...topics.map((topic) => ({ type: "topic", title: topic.title, text: `${topic.summary} ${topic.mistake} ${topic.areaTitle}`, url: publicPath(`/tema/${topic.id}/`) })),
+    ...seasons.map((season) => ({ type: "season", title: season.title, text: `${season.months} ${season.summary} ${season.risks.join(" ")}`, url: publicPath(`/sezony/${season.id}/`) })),
+    ...months.map((month) => ({ type: "month", title: month.title, text: `${month.summary} ${month.risks.join(" ")} ${month.checklist.join(" ")}`, url: publicPath(`/kalendar/${month.id}/`) })),
+    ...situations.map((situation) => ({ type: "situation", title: situation.title, text: `${situation.summary} ${situation.warning} ${situation.steps.join(" ")}`, url: publicPath(`/situace/${situation.id}/`) })),
+    ...healthItems.map((item) => ({ type: "health", title: item.title, text: `${item.summary} ${item.signals.join(" ")} ${item.do.join(" ")}`, url: publicPath(`/zdravi/${item.id}/`) })),
+    ...areas.map((area) => ({ type: "area", title: area.title, text: `${area.summary} ${area.why}`, url: publicPath(`/oblasti/${area.id}/`) }))
   ];
 
   write("assets/search-data.js", `window.SEARCH_DATA = ${JSON.stringify(searchItems, null, 2)};\n`);
@@ -568,7 +578,7 @@ function renderStaticAssets() {
   renderSearch();
 
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("/sw.js").catch(() => {});
+    navigator.serviceWorker.register("${SITE.basePath}/sw.js").catch(() => {});
   }
 })();\n`);
   write("assets/style.css", fs.readFileSync(path.join(ROOT, "assets-template.css"), "utf8"));
@@ -576,8 +586,8 @@ function renderStaticAssets() {
   write("manifest.webmanifest", JSON.stringify({
     name: SITE.title,
     short_name: "Včelaření",
-    start_url: "/",
-    scope: "/",
+    start_url: `${SITE.basePath}/`,
+    scope: `${SITE.basePath}/`,
     display: "standalone",
     background_color: "#fffaf0",
     theme_color: "#f2b705",
@@ -585,7 +595,7 @@ function renderStaticAssets() {
   }, null, 2));
   write("sw.js", `const CACHE = "mapa-vcelareni-v1";
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["/", "/oblasti/", "/sezony/", "/kalendar/", "/situace/", "/zdravi/", "/hledat/", "/assets/style.css", "/assets/app.js", "/assets/search-data.js"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["${SITE.basePath}/", "${SITE.basePath}/oblasti/", "${SITE.basePath}/sezony/", "${SITE.basePath}/kalendar/", "${SITE.basePath}/situace/", "${SITE.basePath}/zdravi/", "${SITE.basePath}/hledat/", "${SITE.basePath}/assets/style.css", "${SITE.basePath}/assets/app.js", "${SITE.basePath}/assets/search-data.js"])));
 });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
