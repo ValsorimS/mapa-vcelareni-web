@@ -576,6 +576,12 @@ window.SEARCH_DATA = [
     "url": "/mapa-vcelareni-web/zdravi/otrava/"
   },
   {
+    "type": "talk",
+    "title": "Včely pro rybářský tábor",
+    "text": "Hotová osnova přednášky pro děti na rybářském táboře: jak zaujmout, co ukázat a jak mluvit i bez techniky. děti kolem 10 let Děti si mají odnést, že včela není jen med a žihadlo, ale důležitý hmyz propojený s krajinou, vodou, rostlinami a tím, co lidé jedí. Háček: co mají společného včely, voda a ryby včely potřebují krajinu s květy a čistou vodou ryby potřebují zdravé okolí vody, hmyz a rostliny když krajina funguje, mají v ní místo včely, ryby i lidé Kdo bydlí v úlu matka klade vajíčka, ale neřídí úl jako královna z pohádky dělnice během života mění práci: uklízí, krmí, staví, hlídá a létá trubci mají jinou roli a nejsou to líné včely bez významu Jak včela najde květ a proč se vrací domů včela sbírá nektar, pyl, vodu a pryskyřice při návštěvě květů přenáší pyl a pomáhá rostlinám vytvořit plody a semena včely si pamatují cestu a umí ostatním předat informaci o dobrém místě Med, vosk a plást med je zásoba energie pro včely, ne jen sladkost pro člověka vosk je stavební materiál úlu plást je spíž, školka i obytný prostor najednou Proč včela bodne a jak se u ní chovat včela většinou bodá, když brání sebe nebo úl mávání rukama a křik situaci zhoršují klid, pomalý pohyb a odstup jsou nejlepší obrana Co může pro včely udělat dítě nešlapat po kvetoucích místech zbytečně nechat někde kvést pampelišky, jetel nebo byliny dát pozor na hmyz u vody a neházet po něm věci ptát se dospělých, co se v přírodě děje, místo okamžitého ničení",
+    "url": "/mapa-vcelareni-web/prednasky/vcely-rybarsky-tabor-10-let/"
+  },
+  {
     "type": "area",
     "title": "Začínáme včelařit",
     "text": "První rozhodnutí: proč včelařit, kde mít stanoviště, jak najít mentora a co neuspěchat. Dobře připravený začátek ušetří peníze, nervy i zbytečné ztráty včelstev.",

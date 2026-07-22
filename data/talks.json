@@ -1,0 +1,168 @@
+[
+  {
+    "id": "vcely-rybarsky-tabor-10-let",
+    "title": "Včely pro rybářský tábor",
+    "audience": "děti kolem 10 let",
+    "duration": "30-45 minut",
+    "summary": "Hotová osnova přednášky pro děti na rybářském táboře: jak zaujmout, co ukázat a jak mluvit i bez techniky.",
+    "goal": "Děti si mají odnést, že včela není jen med a žihadlo, ale důležitý hmyz propojený s krajinou, vodou, rostlinami a tím, co lidé jedí.",
+    "opening": "Začněte otázkou: Kdo dnes viděl včelu, vosu nebo čmeláka? A kdo si myslí, že včely nějak souvisí s rybami?",
+    "props": [
+      "sklenice medu nebo lžička medu jako bezpečná ukázka",
+      "kousek vosku, prázdný rámek nebo obrázek plástu",
+      "obrázek matky, dělnice a trubce",
+      "kartičky s rolemi: matka, krmička, létavka, strážkyně",
+      "jednoduchý obrázek květu, vody, hmyzu a ryby"
+    ],
+    "outline": [
+      {
+        "title": "Háček: co mají společného včely, voda a ryby",
+        "minutes": "5 min",
+        "points": [
+          "včely potřebují krajinu s květy a čistou vodou",
+          "ryby potřebují zdravé okolí vody, hmyz a rostliny",
+          "když krajina funguje, mají v ní místo včely, ryby i lidé"
+        ],
+        "activity": "Nechte děti jmenovat tři věci, které u vody kvetou nebo na nich sedá hmyz."
+      },
+      {
+        "title": "Kdo bydlí v úlu",
+        "minutes": "7 min",
+        "points": [
+          "matka klade vajíčka, ale neřídí úl jako královna z pohádky",
+          "dělnice během života mění práci: uklízí, krmí, staví, hlídá a létá",
+          "trubci mají jinou roli a nejsou to líné včely bez významu"
+        ],
+        "activity": "Rozdejte nebo jen určete role a nechte děti ukázat, kdo co v úlu dělá."
+      },
+      {
+        "title": "Jak včela najde květ a proč se vrací domů",
+        "minutes": "7 min",
+        "points": [
+          "včela sbírá nektar, pyl, vodu a pryskyřice",
+          "při návštěvě květů přenáší pyl a pomáhá rostlinám vytvořit plody a semena",
+          "včely si pamatují cestu a umí ostatním předat informaci o dobrém místě"
+        ],
+        "activity": "Vyberte jedno dítě jako květ, druhé jako úl a ukažte cestu včely tam a zpět."
+      },
+      {
+        "title": "Med, vosk a plást",
+        "minutes": "6 min",
+        "points": [
+          "med je zásoba energie pro včely, ne jen sladkost pro člověka",
+          "vosk je stavební materiál úlu",
+          "plást je spíž, školka i obytný prostor najednou"
+        ],
+        "activity": "Ukažte rámek nebo obrázek plástu a nechte děti hádat, kde může být med, pyl a plod."
+      },
+      {
+        "title": "Proč včela bodne a jak se u ní chovat",
+        "minutes": "6 min",
+        "points": [
+          "včela většinou bodá, když brání sebe nebo úl",
+          "mávání rukama a křik situaci zhoršují",
+          "klid, pomalý pohyb a odstup jsou nejlepší obrana"
+        ],
+        "activity": "Nacvičte větu: zastavím se, nemávám, pomalu odejdu."
+      },
+      {
+        "title": "Co může pro včely udělat dítě",
+        "minutes": "5 min",
+        "points": [
+          "nešlapat po kvetoucích místech zbytečně",
+          "nechat někde kvést pampelišky, jetel nebo byliny",
+          "dát pozor na hmyz u vody a neházet po něm věci",
+          "ptát se dospělých, co se v přírodě děje, místo okamžitého ničení"
+        ],
+        "activity": "Na závěr si děti vyberou jednu věc, kterou mohou udělat u vody, doma nebo na zahradě."
+      }
+    ],
+    "ageSections": [
+      {
+        "age": "6-8 let",
+        "focus": "krátké příběhy, ukázky a pohyb",
+        "keep": [
+          "mluvit v blocích po 3-5 minutách",
+          "používat role v úlu jako hru",
+          "ukázat med, vosk nebo obrázek místo dlouhého vysvětlování"
+        ],
+        "avoid": [
+          "detaily nemocí a léčiv",
+          "dlouhé názvy a čísla",
+          "strašení žihadly"
+        ]
+      },
+      {
+        "age": "9-11 let",
+        "focus": "otázky, souvislosti a jednoduché pokusy v hlavě",
+        "keep": [
+          "propojit včely s táborem, vodou, rybami a krajinou",
+          "nechat děti odhadovat odpovědi před vysvětlením",
+          "dát jim praktické pravidlo, jak se chovat u včel"
+        ],
+        "avoid": [
+          "přednášku jako školní hodinu",
+          "příliš mnoho druhů včel a odborných pojmů najednou",
+          "sliby, že včela nikdy neublíží"
+        ]
+      },
+      {
+        "age": "12-14 let",
+        "focus": "větší souvislosti a férové otázky",
+        "keep": [
+          "mluvit o opylování, krajině, pesticidech a zodpovědnosti člověka",
+          "nechat prostor na otázky typu proč se včely rojí nebo mizí",
+          "ukázat, že včelaření je práce s živým organismem"
+        ],
+        "avoid": [
+          "příliš dětské hraní rolí bez vysvětlení",
+          "jednoduché odpovědi na složité ekologické otázky",
+          "moralizování bez konkrétního příkladu"
+        ]
+      },
+      {
+        "age": "15+ let",
+        "focus": "diskuse, realita chovu a rozhodování",
+        "keep": [
+          "přidat ekonomiku, nemoci, varroázu a odpovědnost včelaře",
+          "ukázat rozdíl mezi romantikou a skutečnou sezonní prací",
+          "ptát se na jejich vlastní pozorování krajiny"
+        ],
+        "avoid": [
+          "přehnaně zjednodušený tón",
+          "představu, že včelaření je jen koníček na víkend",
+          "detaily legislativy bez praktického důvodu"
+        ]
+      }
+    ],
+    "noTechChecklist": {
+      "title": "Checklist pro mluvení bez techniky",
+      "before": [
+        "mít v kapse pětibodovou osnovu: krajina, úl, květ, med, bezpečnost",
+        "vzít aspoň jednu fyzickou věc: med, vosk, rámek nebo vytištěný obrázek",
+        "připravit první otázku a poslední větu",
+        "domluvit s vedoucími, jestli je v publiku dítě s alergií na bodnutí"
+      ],
+      "during": [
+        "začít otázkou, ne omluvou za chybějící techniku",
+        "každých pár minut položit otázku nebo dát miniaktivitu",
+        "držet se jednoduché linky: včela hledá květ, vrací se do úlu, pomáhá krajině",
+        "u žihadel mluvit klidně a prakticky: nemávat, nekřičet, pomalu odejít"
+      ],
+      "ifStuck": [
+        "zeptat se dětí, co už o včelách slyšely",
+        "nechat je hádat, kolik druhů práce dělá dělnice během života",
+        "vrátit se k pěti slovům: květ, pyl, med, úl, klid",
+        "ukončit jednou konkrétní věcí, kterou mohou udělat pro hmyz u vody"
+      ],
+      "closing": "Když dnes uvidíte včelu u květu nebo u vody, zkuste ji chvíli pozorovat. Možná právě pracuje na něčem, co později sní člověk, pták nebo jiný živočich."
+    },
+    "relatedTopics": [
+      "role-ve-vcelstvu",
+      "komunikace-vcel",
+      "cteni-plastu",
+      "bezpecnost-okoli",
+      "motivace-a-realita"
+    ]
+  }
+]

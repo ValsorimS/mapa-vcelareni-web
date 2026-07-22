@@ -8,7 +8,7 @@
   "theme_color": "#f2b705",
   "icons": [
     {
-      "src": "/assets/favicon.svg",
+      "src": "/mapa-vcelareni-web/assets/favicon.svg",
       "sizes": "64x64",
       "type": "image/svg+xml"
     }

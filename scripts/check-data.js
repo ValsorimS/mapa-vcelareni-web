@@ -10,6 +10,7 @@ const situations = readJson("situations.json");
 const months = readJson("months.json");
 const healthItems = readJson("health.json");
 const sources = readJson("sources.json");
+const talks = readJson("talks.json");
 const sourceIds = new Set(sources.map((source) => source.id));
 
 const errors = [];
@@ -75,6 +76,7 @@ function requireTopicLinks(ids, label) {
 if (topics.length < 60) fail(`expected at least 60 topics, got ${topics.length}`);
 if (months.length !== 12) fail(`expected 12 months, got ${months.length}`);
 if (healthItems.length < 6) fail(`expected at least 6 health items, got ${healthItems.length}`);
+if (talks.length < 1) fail("expected at least 1 talk");
 
 for (const season of seasons) {
   const label = `season ${season.id}`;
@@ -115,6 +117,41 @@ for (const item of healthItems) {
   requireTopicLinks(item.topics, label);
 }
 
+for (const talk of talks) {
+  const label = `talk ${talk.id}`;
+  requireText(talk, "id", label);
+  requireText(talk, "title", label);
+  requireText(talk, "audience", label);
+  requireText(talk, "duration", label);
+  requireText(talk, "summary", label);
+  requireText(talk, "goal", label);
+  requireText(talk, "opening", label);
+  requireArray(talk, "props", 3, label);
+  requireArray(talk, "outline", 4, label);
+  requireArray(talk, "ageSections", 3, label);
+  requireTopicLinks(talk.relatedTopics, label);
+  if (!talk.noTechChecklist) fail(`${label} needs noTechChecklist`);
+  else {
+    requireText(talk.noTechChecklist, "title", `${label} noTechChecklist`);
+    requireArray(talk.noTechChecklist, "before", 3, `${label} noTechChecklist`);
+    requireArray(talk.noTechChecklist, "during", 3, `${label} noTechChecklist`);
+    requireArray(talk.noTechChecklist, "ifStuck", 3, `${label} noTechChecklist`);
+    requireText(talk.noTechChecklist, "closing", `${label} noTechChecklist`);
+  }
+  for (const [index, part] of (talk.outline || []).entries()) {
+    requireText(part, "title", `${label} outline ${index}`);
+    requireText(part, "minutes", `${label} outline ${index}`);
+    requireArray(part, "points", 2, `${label} outline ${index}`);
+    requireText(part, "activity", `${label} outline ${index}`);
+  }
+  for (const [index, section] of (talk.ageSections || []).entries()) {
+    requireText(section, "age", `${label} age section ${index}`);
+    requireText(section, "focus", `${label} age section ${index}`);
+    requireArray(section, "keep", 2, `${label} age section ${index}`);
+    requireArray(section, "avoid", 2, `${label} age section ${index}`);
+  }
+}
+
 for (const source of sources) {
   requireText(source, "id", "source");
   requireText(source, "title", "source");
@@ -128,4 +165,4 @@ if (errors.length) {
   process.exit(1);
 }
 
-console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items.`);
+console.log(`Data check passed: ${areas.length} areas, ${topics.length} topics, ${months.length} months, ${healthItems.length} health items, ${talks.length} talks.`);

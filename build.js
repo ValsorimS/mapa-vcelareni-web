@@ -2,7 +2,7 @@ const fs = require("fs");
 const path = require("path");
 
 const ROOT = __dirname;
-const OUT_DIRS = ["oblasti", "tema", "sezony", "kalendar", "situace", "zdravi", "zdroje", "hledat", "audit", "o-mape", "assets", "docs"];
+const OUT_DIRS = ["oblasti", "tema", "sezony", "kalendar", "situace", "zdravi", "prednasky", "zdroje", "hledat", "audit", "o-mape", "assets", "docs"];
 const SITE = {
   title: "Mapa včelaření",
   description: "Praktická mapa včelaření: co se naučit, co dělat v sezoně a jak řešit běžné situace v úlu.",
@@ -17,6 +17,7 @@ const situations = readJson("situations.json");
 const sources = readJson("sources.json");
 const months = readJson("months.json");
 const healthItems = readJson("health.json");
+const talks = readJson("talks.json");
 const sourceById = new Map(sources.map((source) => [source.id, source]));
 
 function normalizeTopic(topic, area) {
@@ -117,6 +118,7 @@ function page({ title, description = SITE.description, url = "/", nav = "", cont
         <a href="/kalendar/">Kalendář</a>
         <a href="/situace/">Situace</a>
         <a href="/zdravi/">Zdraví</a>
+        <a href="/prednasky/">Přednášky</a>
         <a href="/hledat/">Hledat</a>
         <a href="/audit/">Audit</a>
       </div>
@@ -193,6 +195,7 @@ function renderHome() {
       ${cardGrid([
         `<article class="card"><h3><a href="/situace/chci-zacit-vcelarit/">Chci začít včelařit</a></h3><p>Stanoviště, mentor, úl, první povinnosti.</p></article>`,
         `<article class="card"><h3><a href="/kalendar/">Práce podle měsíce</a></h3><p>Leden až prosinec: co sledovat, čemu se vyhnout a jaká jsou rizika.</p></article>`,
+        `<article class="card"><h3><a href="/prednasky/vcely-rybarsky-tabor-10-let/">Přednáška pro děti</a></h3><p>Osnova, věkové varianty a tahák bez techniky.</p></article>`,
         `<article class="card"><h3><a href="/situace/vysoky-spad-varroazy/">Vysoký spad varroázy</a></h3><p>Jak postupovat, co si zapsat a kdy hledat pomoc.</p></article>`,
         `<article class="card"><h3><a href="/hledat/">Vyhledat téma</a></h3><p>Rychle najděte zásoby, oddělek, rojení nebo evidenci.</p></article>`
       ])}
@@ -451,6 +454,93 @@ function renderHealth() {
   }
 }
 
+function renderTalks() {
+  write("prednasky/index.html", page({
+    title: "Přednášky",
+    url: "/prednasky/",
+    description: "Hotové osnovy přednášek o včelách podle publika, věku a dostupné techniky.",
+    content: `${hero("Přednášky o včelách", "Praktické osnovy pro mluvení o včelách dětem i dospělým: co říct, co ukázat a jak si poradit bez techniky.", [
+      { href: "/prednasky/vcely-rybarsky-tabor-10-let/", label: "Tábor pro děti" },
+      { href: "/hledat/", label: "Hledat téma" }
+    ])}
+    <section class="section">
+      ${cardGrid(talks.map((talk) => `<article class="card">
+        <p class="meta">${esc(talk.audience)} · ${esc(talk.duration)}</p>
+        <h2><a href="/prednasky/${talk.id}/">${esc(talk.title)}</a></h2>
+        <p>${esc(talk.summary)}</p>
+      </article>`))}
+    </section>`
+  }));
+
+  for (const talk of talks) {
+    write(`prednasky/${talk.id}/index.html`, page({
+      title: talk.title,
+      url: `/prednasky/${talk.id}/`,
+      description: talk.summary,
+      content: `${hero(talk.title, talk.summary, [{ href: "/prednasky/", label: "Všechny přednášky" }])}
+      <section class="section split">
+        <article>
+          <h2>Pro koho</h2>
+          <p><strong>Věk:</strong> ${esc(talk.audience)}</p>
+          <p><strong>Délka:</strong> ${esc(talk.duration)}</p>
+          <p>${esc(talk.goal)}</p>
+        </article>
+        <article>
+          <h2>Začátek</h2>
+          <p>${esc(talk.opening)}</p>
+        </article>
+      </section>
+      <section class="section">
+        <h2>Osnova přednášky</h2>
+        ${cardGrid(talk.outline.map((part) => `<article class="card">
+          <p class="meta">${esc(part.minutes)}</p>
+          <h3>${esc(part.title)}</h3>
+          ${list(part.points)}
+          <p class="small"><strong>Aktivita:</strong> ${esc(part.activity)}</p>
+        </article>`))}
+      </section>
+      <section class="section">
+        <h2>Podle věku</h2>
+        ${cardGrid(talk.ageSections.map((section) => `<article class="card">
+          <p class="meta">${esc(section.age)}</p>
+          <h3>${esc(section.focus)}</h3>
+          <h4>Držet</h4>
+          ${list(section.keep)}
+          <h4>Nechat stranou</h4>
+          ${list(section.avoid)}
+        </article>`))}
+      </section>
+      <section class="section split">
+        <article>
+          <h2>Co vzít s sebou</h2>
+          ${list(talk.props)}
+        </article>
+        <article>
+          <h2>Navázaná témata</h2>
+          <div class="pill-list">${linkedTopics(talk.relatedTopics)}</div>
+        </article>
+      </section>
+      <section class="section muted">
+        <h2>${esc(talk.noTechChecklist.title)}</h2>
+        <div class="split">
+          <article>
+            <h3>Před začátkem</h3>
+            ${list(talk.noTechChecklist.before)}
+            <h3>Když se zaseknete</h3>
+            ${list(talk.noTechChecklist.ifStuck)}
+          </article>
+          <article>
+            <h3>Během mluvení</h3>
+            ${list(talk.noTechChecklist.during)}
+            <h3>Poslední věta</h3>
+            <p>${esc(talk.noTechChecklist.closing)}</p>
+          </article>
+        </div>
+      </section>`
+    }));
+  }
+}
+
 function renderSources() {
   write("zdroje/index.html", page({
     title: "Zdroje",
@@ -484,6 +574,7 @@ function renderSearch() {
         <button data-filter="month">Měsíce</button>
         <button data-filter="situation">Situace</button>
         <button data-filter="health">Zdraví</button>
+        <button data-filter="talk">Přednášky</button>
       </div>
       <div id="search-results" class="results" aria-live="polite"></div>
     </section>`
@@ -513,6 +604,7 @@ function renderAudit() {
       <article class="metric"><strong>${topics.length}</strong><span>témat</span></article>
       <article class="metric"><strong>${months.length}</strong><span>měsíců</span></article>
       <article class="metric"><strong>${healthItems.length}</strong><span>zdravotních témat</span></article>
+      <article class="metric"><strong>${talks.length}</strong><span>přednášek</span></article>
     </section>
     <section class="section">
       <h2>Pokrytí témat</h2>
@@ -552,6 +644,7 @@ function renderStaticAssets() {
     ...months.map((month) => ({ type: "month", title: month.title, text: `${month.summary} ${month.risks.join(" ")} ${month.checklist.join(" ")}`, url: publicPath(`/kalendar/${month.id}/`) })),
     ...situations.map((situation) => ({ type: "situation", title: situation.title, text: `${situation.summary} ${situation.warning} ${situation.steps.join(" ")}`, url: publicPath(`/situace/${situation.id}/`) })),
     ...healthItems.map((item) => ({ type: "health", title: item.title, text: `${item.summary} ${item.signals.join(" ")} ${item.do.join(" ")}`, url: publicPath(`/zdravi/${item.id}/`) })),
+    ...talks.map((talk) => ({ type: "talk", title: talk.title, text: `${talk.summary} ${talk.audience} ${talk.goal} ${talk.outline.map((part) => `${part.title} ${part.points.join(" ")}`).join(" ")}`, url: publicPath(`/prednasky/${talk.id}/`) })),
     ...areas.map((area) => ({ type: "area", title: area.title, text: `${area.summary} ${area.why}`, url: publicPath(`/oblasti/${area.id}/`) }))
   ];
 
@@ -570,7 +663,7 @@ function renderStaticAssets() {
   const searchInput = document.querySelector("#search-input");
   const results = document.querySelector("#search-results");
   let filter = "all";
-  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", situation: "Situace", health: "Zdraví", area: "Oblast" };
+  const labels = { topic: "Téma", season: "Sezóna", month: "Měsíc", situation: "Situace", health: "Zdraví", talk: "Přednáška", area: "Oblast" };
   function renderSearch() {
     if (!searchInput || !results || !window.SEARCH_DATA) return;
     const q = searchInput.value.trim().toLowerCase();
@@ -604,11 +697,11 @@ function renderStaticAssets() {
     display: "standalone",
     background_color: "#fffaf0",
     theme_color: "#f2b705",
-    icons: [{ src: "/assets/favicon.svg", sizes: "64x64", type: "image/svg+xml" }]
+    icons: [{ src: `${SITE.basePath}/assets/favicon.svg`, sizes: "64x64", type: "image/svg+xml" }]
   }, null, 2));
   write("sw.js", `const CACHE = "mapa-vcelareni-v1";
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["${SITE.basePath}/", "${SITE.basePath}/oblasti/", "${SITE.basePath}/sezony/", "${SITE.basePath}/kalendar/", "${SITE.basePath}/situace/", "${SITE.basePath}/zdravi/", "${SITE.basePath}/hledat/", "${SITE.basePath}/assets/style.css", "${SITE.basePath}/assets/app.js", "${SITE.basePath}/assets/search-data.js"])));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(["${SITE.basePath}/", "${SITE.basePath}/oblasti/", "${SITE.basePath}/sezony/", "${SITE.basePath}/kalendar/", "${SITE.basePath}/situace/", "${SITE.basePath}/zdravi/", "${SITE.basePath}/prednasky/", "${SITE.basePath}/hledat/", "${SITE.basePath}/assets/style.css", "${SITE.basePath}/assets/app.js", "${SITE.basePath}/assets/search-data.js"])));
 });
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
@@ -633,6 +726,8 @@ function renderSitemap() {
     ...situations.map((situation) => `/situace/${situation.id}/`),
     "/zdravi/",
     ...healthItems.map((item) => `/zdravi/${item.id}/`),
+    "/prednasky/",
+    ...talks.map((talk) => `/prednasky/${talk.id}/`),
     "/hledat/",
     "/audit/",
     "/zdroje/",
@@ -666,6 +761,7 @@ function main() {
   renderMonths();
   renderSituations();
   renderHealth();
+  renderTalks();
   renderSources();
   renderSearch();
   renderAudit();
